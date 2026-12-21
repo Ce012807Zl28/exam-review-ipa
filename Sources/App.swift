@@ -41,15 +41,16 @@ struct ParticleField: View {
         TimelineView(.animation(minimumInterval: 1.0 / 24.0)) { timeline in
             Canvas { ctx, size in
                 let t = timeline.date.timeIntervalSinceReferenceDate
+                let w = Double(size.width), h = Double(size.height)
                 for i in 0..<36 {
                     let seed = Double(i) * 137.5
-                    let x = (sin(seed) * 0.5 + 0.5) * size.width + sin(t * 0.25 + seed) * 14
-                    let yBase = (cos(seed * 1.7) * 0.5 + 0.5) * size.height
-                    let y = yBase - (t * 9 + seed * 10).truncatingRemainder(dividingBy: size.height + 40) + 20
-                    let yy = y < -20 ? y + size.height + 40 : y
+                    let x = (sin(seed) * 0.5 + 0.5) * w + sin(t * 0.25 + seed) * 14
+                    let yBase = (cos(seed * 1.7) * 0.5 + 0.5) * h
+                    let y = yBase - (t * 9 + seed * 10).truncatingRemainder(dividingBy: h + 40) + 20
+                    let yy = y < -20 ? y + h + 40 : y
                     let r = 1.0 + (i % 3 == 0 ? 1.6 : 0.6)
                     let alpha = 0.18 + 0.22 * (0.5 + 0.5 * sin(t * 1.4 + seed))
-                    ctx.fill(Path(ellipseIn: CGRect(x: x, y: yy, width: r * 2, height: r * 2)),
+                    ctx.fill(Path(ellipseIn: CGRect(x: CGFloat(x), y: CGFloat(yy), width: CGFloat(r * 2), height: CGFloat(r * 2))),
                              with: .color(.white.opacity(alpha)))
                 }
             }
@@ -91,9 +92,15 @@ struct ProgressRing: View {
 
 // MARK: - 存储
 final class Store: ObservableObject {
-    @AppStorage("doneIDs") var doneRaw: String = ""
-    @AppStorage("wrongIDs") var wrongRaw: String = ""
-    @AppStorage("bestStreak") var bestStreak: Int = 0
+    @Published var doneRaw: String = UserDefaults.standard.string(forKey: "doneIDs") ?? "" {
+        didSet { UserDefaults.standard.set(doneRaw, forKey: "doneIDs") }
+    }
+    @Published var wrongRaw: String = UserDefaults.standard.string(forKey: "wrongIDs") ?? "" {
+        didSet { UserDefaults.standard.set(wrongRaw, forKey: "wrongIDs") }
+    }
+    @Published var bestStreak: Int = UserDefaults.standard.integer(forKey: "bestStreak") {
+        didSet { UserDefaults.standard.set(bestStreak, forKey: "bestStreak") }
+    }
     var done: Set<Int> { Set(doneRaw.split(separator: ",").compactMap { Int($0) }) }
     var wrong: Set<Int> { Set(wrongRaw.split(separator: ",").compactMap { Int($0) }) }
     func markDone(_ id: Int, correct: Bool) {
