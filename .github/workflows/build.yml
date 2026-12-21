@@ -1,0 +1,21 @@
+name: Build IPA
+on: [push, workflow_dispatch]
+permissions: {contents: write}
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          SDK=$(xcrun --sdk iphoneos --show-sdk-path)
+          mkdir -p build/Payload/ExamReview.app
+          swiftc -O -sdk "$SDK" -target arm64-apple-ios17.0 -parse-as-library Sources/App.swift Sources/Data.swift -o build/Payload/ExamReview.app/ExamReview
+          cp Info.plist build/Payload/ExamReview.app/
+          base64 -D -i icon.b64 -o /tmp/i.png
+          sips -z 180 180 /tmp/i.png --out build/Payload/ExamReview.app/AppIcon60x60@3x.png
+          sips -z 120 120 /tmp/i.png --out build/Payload/ExamReview.app/AppIcon60x60@2x.png
+          cd build && zip -r ../ExamReview.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with: {name: ExamReview-ipa, path: ExamReview.ipa}
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh release create "v1.0.${{ github.run_number }}" ExamReview.ipa --title "期末冲刺 IPA" --notes "未签名 IPA，LiveContainer 主页左上角 + 导入"
