@@ -12,3 +12,5 @@ SwiftUI 原生离线复习 App，未签名 IPA，装进 LiveContainer 使用。
 
 编译：GitHub Actions macOS runner 直接 swiftc 编译打包未签名 IPA 并发 Release。
 题库由 `gen_data.py` 生成 `Sources/Data.swift`。
+
+构建触发：2026-12-22 重跑（上次 macOS 排队被取消）。
