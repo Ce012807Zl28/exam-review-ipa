@@ -32,7 +32,6 @@ struct AmbientBackground: View {
         }
         .ignoresSafeArea()
         .onAppear { withAnimation(.easeInOut(duration: 7).repeatForever(autoreverses: true)) { phase = true } }
-        .animation(.easeInOut(duration: 0.8), value: tint[0])
     }
 }
 
@@ -155,73 +154,11 @@ struct HomeView: View {
                         .padding(.top, 18)
                         .opacity(appeared ? 1 : 0).offset(y: appeared ? 0 : 24)
 
-                        ForEach(Array(Subject.allCases.enumerated()), id: \.element.id) { idx, s in
-                            Button { route = .subject(s) } label: {
-                                GlassCard(tint: s.colors[0]) {
-                                    HStack(spacing: 16) {
-                                        ZStack {
-                                            RoundedRectangle(cornerRadius: 18, style: .continuous)
-                                                .fill(LinearGradient(colors: s.colors, startPoint: .topLeading, endPoint: .bottomTrailing))
-                                                .frame(width: 62, height: 62)
-                                                .shadow(color: s.colors[0].opacity(0.6), radius: 14, y: 6)
-                                            Image(systemName: s.icon).font(.system(size: 27, weight: .bold)).foregroundStyle(.white)
-                                        }
-                                        VStack(alignment: .leading, spacing: 5) {
-                                            Text(s.title).font(.system(size: 24, weight: .heavy, design: .rounded)).foregroundStyle(.white)
-                                            Text(s.subtitle).font(.system(size: 13.5)).foregroundStyle(.white.opacity(0.7))
-                                            Text(s == .english ? "\(allQuestions.filter { $0.subject == s }.count) 题 · 每批 20 题" : "\(allQuestions.filter { $0.subject == s }.count) 题")
-                                                .font(.system(size: 12.5, weight: .bold)).foregroundStyle(s.colors[0])
-                                        }
-                                        Spacer()
-                                        ProgressRing(progress: store.progress(s), colors: s.colors)
-                                    }.padding(20)
-                                }
-                            }
-                            .buttonStyle(SpringButtonStyle())
-                            .opacity(appeared ? 1 : 0)
-                            .offset(y: appeared ? 0 : 36)
-                            .animation(.spring(response: 0.65, dampingFraction: 0.78).delay(0.12 * Double(idx + 1)), value: appeared)
-                        }
+                        ForEach(Array(Subject.allCases.enumerated()), id: \.element.id) { idx, s in subjectCard(s, idx) }
 
-                        Button { route = .checklist } label: {
-                            GlassCard(tint: .green) {
-                                HStack(spacing: 14) {
-                                    Image(systemName: "checklist")
-                                        .font(.system(size: 34)).foregroundStyle(.green)
-                                    VStack(alignment: .leading, spacing: 3) {
-                                        Text("知识清单").font(.system(size: 20, weight: .heavy, design: .rounded)).foregroundStyle(.white)
-                                        Text("三科考点一页看完 · 考前速览")
-                                            .font(.system(size: 13.5)).foregroundStyle(.white.opacity(0.7))
-                                    }
-                                    Spacer()
-                                }.padding(18)
-                            }
-                        }
-                        .buttonStyle(SpringButtonStyle())
-                        .opacity(appeared ? 1 : 0).offset(y: appeared ? 0 : 36)
-                        .animation(.spring(response: 0.65, dampingFraction: 0.78).delay(0.45), value: appeared)
+                        checklistCard
 
-                        Button { route = .wrong } label: {
-                            GlassCard(tint: .orange) {
-                                HStack(spacing: 14) {
-                                    Image(systemName: "arrow.counterclockwise.circle.fill")
-                                        .font(.system(size: 34)).foregroundStyle(.orange)
-                                    VStack(alignment: .leading, spacing: 3) {
-                                        Text("错题重刷").font(.system(size: 20, weight: .heavy, design: .rounded)).foregroundStyle(.white)
-                                        Text(store.wrong.isEmpty ? "暂无错题，先去刷一轮" : "\(store.wrong.count) 道错题等着你")
-                                            .font(.system(size: 13.5)).foregroundStyle(.white.opacity(0.7))
-                                    }
-                                    Spacer()
-                                    if store.bestStreak > 1 {
-                                        Label("\(store.bestStreak) 连对", systemImage: "flame.fill")
-                                            .font(.system(size: 13, weight: .bold)).foregroundStyle(.orange)
-                                    }
-                                }.padding(18)
-                            }
-                        }
-                        .buttonStyle(SpringButtonStyle())
-                        .opacity(appeared ? 1 : 0).offset(y: appeared ? 0 : 36)
-                        .animation(.spring(response: 0.65, dampingFraction: 0.78).delay(0.5), value: appeared)
+                        wrongCard
 
                         Text("zaie1ng")
                             .font(.system(size: 12, weight: .semibold, design: .rounded)).foregroundStyle(.white.opacity(0.35))
@@ -240,6 +177,80 @@ struct HomeView: View {
             }
             .onAppear { appeared = true }
         }
+    }
+
+    @ViewBuilder func subjectCard(_ s: Subject, _ idx: Int) -> some View {
+Button { route = .subject(s) } label: {
+    GlassCard(tint: s.colors[0]) {
+        HStack(spacing: 16) {
+            ZStack {
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .fill(LinearGradient(colors: s.colors, startPoint: .topLeading, endPoint: .bottomTrailing))
+                    .frame(width: 62, height: 62)
+                    .shadow(color: s.colors[0].opacity(0.6), radius: 14, y: 6)
+                Image(systemName: s.icon).font(.system(size: 27, weight: .bold)).foregroundStyle(.white)
+            }
+            VStack(alignment: .leading, spacing: 5) {
+                Text(s.title).font(.system(size: 24, weight: .heavy, design: .rounded)).foregroundStyle(.white)
+                Text(s.subtitle).font(.system(size: 13.5)).foregroundStyle(.white.opacity(0.7))
+                Text(s == .english ? "\(allQuestions.filter { $0.subject == s }.count) 题 · 每批 20 题" : "\(allQuestions.filter { $0.subject == s }.count) 题")
+                    .font(.system(size: 12.5, weight: .bold)).foregroundStyle(s.colors[0])
+            }
+            Spacer()
+            ProgressRing(progress: store.progress(s), colors: s.colors)
+        }.padding(20)
+    }
+}
+.buttonStyle(SpringButtonStyle())
+.opacity(appeared ? 1 : 0)
+.offset(y: appeared ? 0 : 36)
+.animation(.spring(response: 0.65, dampingFraction: 0.78).delay(0.12 * Double(idx + 1)), value: appeared)
+    }
+
+    @ViewBuilder var checklistCard: some View {
+Button { route = .checklist } label: {
+    GlassCard(tint: .green) {
+        HStack(spacing: 14) {
+            Image(systemName: "checklist")
+                .font(.system(size: 34)).foregroundStyle(.green)
+            VStack(alignment: .leading, spacing: 3) {
+                Text("知识清单").font(.system(size: 20, weight: .heavy, design: .rounded)).foregroundStyle(.white)
+                Text("三科考点一页看完 · 考前速览")
+                    .font(.system(size: 13.5)).foregroundStyle(.white.opacity(0.7))
+            }
+            Spacer()
+        }.padding(18)
+    }
+}
+.buttonStyle(SpringButtonStyle())
+.opacity(appeared ? 1 : 0).offset(y: appeared ? 0 : 36)
+.animation(.spring(response: 0.65, dampingFraction: 0.78).delay(0.45), value: appeared)
+
+    }
+
+    @ViewBuilder var wrongCard: some View {
+Button { route = .wrong } label: {
+    GlassCard(tint: .orange) {
+        HStack(spacing: 14) {
+            Image(systemName: "arrow.counterclockwise.circle.fill")
+                .font(.system(size: 34)).foregroundStyle(.orange)
+            VStack(alignment: .leading, spacing: 3) {
+                Text("错题重刷").font(.system(size: 20, weight: .heavy, design: .rounded)).foregroundStyle(.white)
+                Text(store.wrong.isEmpty ? "暂无错题，先去刷一轮" : "\(store.wrong.count) 道错题等着你")
+                    .font(.system(size: 13.5)).foregroundStyle(.white.opacity(0.7))
+            }
+            Spacer()
+            if store.bestStreak > 1 {
+                Label("\(store.bestStreak) 连对", systemImage: "flame.fill")
+                    .font(.system(size: 13, weight: .bold)).foregroundStyle(.orange)
+            }
+        }.padding(18)
+    }
+}
+.buttonStyle(SpringButtonStyle())
+.opacity(appeared ? 1 : 0).offset(y: appeared ? 0 : 36)
+.animation(.spring(response: 0.65, dampingFraction: 0.78).delay(0.5), value: appeared)
+
     }
 
     // 英语题量大，每轮只出 20 题，优先没做过的；做完回首页再点继续下一批
