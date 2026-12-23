@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ffd9e8">
+<meta name="theme-color" id="themeColor" content="#ffd9e8">
+<script>try{var __t=localStorage.getItem("pharma-theme");document.documentElement.dataset.theme=(__t==="dark"?"dark":"light");}catch(e){document.documentElement.dataset.theme="light"}</script>
 <title>药学冲刺 · 期末复习</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -322,10 +323,99 @@ button:focus-visible{outline:3px solid rgba(241,78,140,.55);outline-offset:3px}
  #orb{display:none}.view.on{animation:none}
 }
 @media (prefers-reduced-transparency:reduce){.seg,.tabbar{background:rgba(255,244,249,.97)}}
+
+/* ===== dual theme: light pink (default) + dark premium ===== */
+html{color-scheme:light}
+html[data-theme="dark"]{color-scheme:dark;
+--bg:#14101d;--card:rgba(38,28,54,.72);--card2:#211830;
+--text:#f6ecf5;--muted:#c4a8c8;--faint:#9a7fa5;--line:rgba(255,143,184,.28);
+--pink:#ff7fb0;--deep:#ff5c9d;--ink:#fdf3fa;--ink2:#f6d9ec;
+--shadow-luxe:0 1px 1px rgba(0,0,0,.35),0 10px 24px rgba(0,0,0,.38),0 28px 56px -14px rgba(120,60,180,.45),inset 0 1px 0 rgba(255,255,255,.14)}
+body{transition:background-color .3s ease,color .3s ease}
+.card,.pcard,.subcard,.opt,.stat,.pstat,.badge,.exambox,.examrow,.seg,.tabbar,.btn,.pill,.chip,.examline,.wrongbox{
+transition:background-color .3s ease,border-color .3s ease,color .3s ease,box-shadow .3s ease,transform .28s cubic-bezier(.22,1,.36,1)}
+#themeToggle{position:fixed;z-index:70;top:calc(12px + env(safe-area-inset-top));right:14px;
+width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.85);cursor:pointer;
+display:grid;place-items:center;font-size:21px;line-height:1;color:#c2255c;
+background:linear-gradient(150deg,rgba(255,255,255,.94),rgba(255,227,239,.82));
+box-shadow:0 12px 28px -8px rgba(241,78,140,.45),inset 0 1px 0 #fff;
+transition:transform .38s cubic-bezier(.34,1.56,.64,1),background-color .3s ease,color .3s ease,box-shadow .3s ease}
+#themeToggle:active{transform:scale(.88) rotate(-14deg)}
+#themeToggle .tico{display:block;transition:transform .45s cubic-bezier(.34,1.8,.64,1),opacity .2s ease}
+#themeToggle.spin .tico{transform:rotate(360deg) scale(1.15)}
+html[data-theme="dark"] #themeToggle{color:#ffd9ec;border-color:rgba(255,180,215,.4);
+background:linear-gradient(150deg,rgba(62,42,88,.92),rgba(34,22,52,.9));
+box-shadow:0 12px 30px -8px rgba(255,92,157,.55),0 0 22px rgba(183,124,237,.35),inset 0 1px 0 rgba(255,255,255,.22)}
+html[data-theme="dark"] body{background:
+ radial-gradient(900px 560px at 92% -10%,rgba(255,92,157,.34),transparent 60%),
+ radial-gradient(780px 640px at -18% 24%,rgba(124,84,230,.36),transparent 62%),
+ radial-gradient(720px 520px at 55% 112%,rgba(255,138,92,.20),transparent 62%),
+ linear-gradient(180deg,#171122,#14101d 52%,#100c1a)}
+html[data-theme="dark"] body::after{opacity:.07;mix-blend-mode:overlay}
+html[data-theme="dark"] #mol{opacity:.4;filter:brightness(1.5) saturate(1.4)}
+html[data-theme="dark"] #orb{opacity:1;filter:brightness(1.35) saturate(1.45) drop-shadow(0 0 34px rgba(255,111,165,.5))}
+html[data-theme="dark"] h1{color:var(--ink);text-shadow:0 0 34px rgba(255,111,165,.28)}
+html[data-theme="dark"] .hero .sub{color:#d8b9d6}
+html[data-theme="dark"] .examline{color:#ffb8d2;background:linear-gradient(150deg,rgba(58,38,84,.88),rgba(40,26,62,.82));border-color:rgba(255,143,184,.35);box-shadow:0 10px 26px rgba(0,0,0,.4),0 0 20px rgba(255,92,157,.16),inset 0 1px 0 rgba(255,255,255,.14)}
+html[data-theme="dark"] .exambox,html[data-theme="dark"] .card,html[data-theme="dark"] .pcard{
+border-color:rgba(255,180,215,.22);
+background:linear-gradient(160deg,rgba(52,36,78,.78),rgba(34,24,54,.72) 58%,rgba(44,30,72,.78))}
+html[data-theme="dark"] .phero{background:radial-gradient(420px 300px at 85% -10%,rgba(255,92,157,.42),transparent 62%),radial-gradient(380px 320px at 0% 110%,rgba(124,84,230,.45),transparent 62%),linear-gradient(160deg,#2b1d42,#211631 55%,#1b1230)}
+html[data-theme="dark"] .subcard{border-color:rgba(255,180,215,.24);color:var(--text);
+box-shadow:0 2px 3px rgba(0,0,0,.4),0 20px 38px -10px rgba(0,0,0,.55),0 36px 56px -24px rgba(150,80,230,.5),inset 0 1px 0 rgba(255,255,255,.16)}
+html[data-theme="dark"] .subcard:nth-child(1){background:linear-gradient(160deg,rgba(92,38,72,.85),rgba(38,24,56,.9))}
+html[data-theme="dark"] .subcard:nth-child(2){background:linear-gradient(160deg,rgba(24,74,62,.85),rgba(28,26,54,.9))}
+html[data-theme="dark"] .subcard:nth-child(3){background:linear-gradient(160deg,rgba(96,36,60,.85),rgba(38,24,56,.9))}
+html[data-theme="dark"] .subcard:nth-child(4){background:linear-gradient(160deg,rgba(62,44,110,.88),rgba(30,22,54,.9))}
+html[data-theme="dark"] .subcard::before{background:radial-gradient(240px circle at var(--mx,50%) var(--my,20%),rgba(255,210,235,.34),rgba(255,180,220,.08) 42%,transparent 68%)}
+html[data-theme="dark"] .subcard .ico{border-color:rgba(255,255,255,.28);background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,180,220,.12));box-shadow:0 10px 24px rgba(0,0,0,.45),0 0 18px rgba(255,111,165,.25),inset 0 1px 0 rgba(255,255,255,.3)}
+html[data-theme="dark"] .subcard h3,html[data-theme="dark"] .pcard h3,html[data-theme="dark"] .exambox h2,
+html[data-theme="dark"] .stat b,html[data-theme="dark"] .pstat b,html[data-theme="dark"] .phero .ptitle,
+html[data-theme="dark"] .ringmid .pct,html[data-theme="dark"] .psubj .prow b,html[data-theme="dark"] .badge span,
+html[data-theme="dark"] .kpchap h3,html[data-theme="dark"] .kissbox h2,html[data-theme="dark"] .wrongbox h2,
+html[data-theme="dark"] .examrow .mid b{color:var(--ink)}
+html[data-theme="dark"] .qtext{color:#fbeef7}
+html[data-theme="dark"] .kpchap ul,html[data-theme="dark"] .wrongbox .why{color:#e2c9de}
+html[data-theme="dark"] .opt{border-color:rgba(255,180,215,.26);color:var(--text);
+background:linear-gradient(155deg,rgba(54,38,80,.82),rgba(36,25,56,.86));
+box-shadow:0 10px 22px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.13)}
+html[data-theme="dark"] .opt .k{background:rgba(255,111,165,.22);color:#ffb8d2}
+html[data-theme="dark"] .opt.right{border-color:rgba(94,207,168,.7);background:linear-gradient(155deg,rgba(20,80,62,.75),rgba(28,40,58,.85))}
+html[data-theme="dark"] .opt.wrong{border-color:rgba(242,96,126,.75);background:linear-gradient(155deg,rgba(96,30,52,.8),rgba(44,24,54,.88))}
+html[data-theme="dark"] .explain.ok{background:rgba(20,80,62,.55);border-color:rgba(94,207,168,.55);color:#d9f7ea}
+html[data-theme="dark"] .explain.no{background:rgba(96,30,52,.55);border-color:rgba(242,96,126,.55);color:#ffe0e8}
+html[data-theme="dark"] .btn{box-shadow:0 14px 32px -8px rgba(255,92,157,.65),0 0 24px rgba(255,92,157,.28),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -8px 16px rgba(120,10,60,.3)}
+html[data-theme="dark"] .btn.ghost{background:rgba(52,36,78,.82);color:var(--text);border-color:rgba(255,180,215,.3);box-shadow:0 8px 20px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.14)}
+html[data-theme="dark"] .pill,html[data-theme="dark"] .chip{background:rgba(255,111,165,.18);color:#ffb8d2;border-color:rgba(255,143,184,.4)}
+html[data-theme="dark"] .seg,html[data-theme="dark"] .tabbar{border-color:rgba(255,180,215,.26);background:rgba(30,20,48,.62);
+box-shadow:0 18px 44px -10px rgba(0,0,0,.65),0 0 26px rgba(150,80,230,.22),inset 0 1px 0 rgba(255,255,255,.16)}
+html[data-theme="dark"] .seg button,html[data-theme="dark"] .tabbar button{color:#c9a9cb}
+html[data-theme="dark"] .seg button.on,html[data-theme="dark"] .tabbar button.on{color:#fff}
+html[data-theme="dark"] .stat,html[data-theme="dark"] .pstat,html[data-theme="dark"] .badge{
+border-color:rgba(255,180,215,.22);background:linear-gradient(155deg,rgba(56,40,84,.85),rgba(38,26,60,.8));
+box-shadow:0 12px 24px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.14)}
+html[data-theme="dark"] .badge.got{background:radial-gradient(120px 80px at 50% 0%,rgba(255,214,110,.4),transparent),linear-gradient(160deg,rgba(96,68,28,.8),rgba(74,36,66,.85));border-color:rgba(255,201,77,.55)}
+html[data-theme="dark"] .ringwrap svg{filter:drop-shadow(0 0 20px rgba(255,92,157,.65)) drop-shadow(0 14px 22px rgba(0,0,0,.5))}
+html[data-theme="dark"] .ringbg{stroke:rgba(255,255,255,.12)}
+html[data-theme="dark"] .ringhalo{border-color:rgba(255,143,184,.45)}
+html[data-theme="dark"] .pbar,html[data-theme="dark"] .batchbar{background:rgba(255,255,255,.12);box-shadow:inset 0 1px 3px rgba(0,0,0,.5)}
+html[data-theme="dark"] .subcard .ring{background:rgba(255,255,255,.14)}
+html[data-theme="dark"] .examrow{border-color:rgba(255,180,215,.24);background:linear-gradient(150deg,rgba(56,40,84,.88),rgba(38,26,60,.85));box-shadow:0 8px 18px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.13)}
+html[data-theme="dark"] .examrow .days{background:rgba(255,111,165,.2);color:#ffb8d2}
+html[data-theme="dark"] #kiss{background:radial-gradient(640px 460px at 50% 42%,rgba(255,92,157,.5),rgba(20,16,29,.96) 74%)}
+html[data-theme="dark"] .kissbox p{color:#d8b9d6}
+html[data-theme="dark"] #wrongPop{background:rgba(8,5,16,.62)}
+html[data-theme="dark"] .wrongbox{background:linear-gradient(170deg,#2b1d42,#1e1432);border-color:rgba(255,143,184,.4);box-shadow:0 -24px 60px rgba(0,0,0,.65),0 0 30px rgba(255,92,157,.2)}
+html[data-theme="dark"] .wrongbox .grab{background:rgba(255,180,215,.45)}
+html[data-theme="dark"] .wrongbox .ans{background:rgba(20,80,62,.55);border-color:rgba(94,207,168,.55);color:#c9f2df}
+html[data-theme="dark"] .wrongbox .memo{background:rgba(96,68,20,.5);border-color:rgba(255,201,77,.6);color:#ffe6ae}
+@media (prefers-reduced-transparency:reduce){html[data-theme="dark"] .seg,html[data-theme="dark"] .tabbar{background:rgba(30,20,48,.97)}}
+@media (prefers-reduced-motion:reduce){#themeToggle,#themeToggle .tico{transition:none}}
 </style>
 </head>
 <body>
 <canvas id="mol"></canvas>
+<button id="themeToggle" type="button" aria-label="切换暗色风格"><span class="tico" id="themeIco">🌙</span></button>
 <div class="wrap">
   <header class="hero"><canvas id="orb" width="680" height="680" aria-hidden="true"></canvas>
     <div class="watermark">傻小猪猪复习专用</div>
@@ -999,6 +1089,25 @@ burst=function(){
     if(alive)requestAnimationFrame(frame);else cv.remove();
   })(last);
 };
+})();
+</script>
+
+<script>
+(function(){
+  var btn=document.getElementById("themeToggle"),ico=document.getElementById("themeIco"),meta=document.getElementById("themeColor");
+  function apply(t){
+    document.documentElement.dataset.theme=t;
+    ico.textContent=(t==="dark"?"☀️":"🌙");
+    btn.setAttribute("aria-label",t==="dark"?"切换回粉色风格":"切换暗色风格");
+    if(meta)meta.setAttribute("content",t==="dark"?"#14101d":"#ffd9e8");
+  }
+  apply(document.documentElement.dataset.theme==="dark"?"dark":"light");
+  btn.addEventListener("click",function(){
+    var next=document.documentElement.dataset.theme==="dark"?"light":"dark";
+    btn.classList.remove("spin");void btn.offsetWidth;btn.classList.add("spin");
+    apply(next);
+    try{localStorage.setItem("pharma-theme",next)}catch(e){}
+  });
 })();
 </script>
 </body>
