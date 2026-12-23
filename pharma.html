@@ -28,13 +28,13 @@ padding:calc(14px + env(safe-area-inset-top)) 16px calc(104px + env(safe-area-in
 background:linear-gradient(92deg,#f14e8c,#ff8fb8 45%,#b79ced);-webkit-background-clip:text;background-clip:text;color:transparent}
 .watermark::before{content:"♡ ";color:#ff8fb8;-webkit-text-fill-color:#ff8fb8}
 .watermark::after{content:" ♡";color:#ff8fb8;-webkit-text-fill-color:#ff8fb8}
-h1{font-size:36px;line-height:1.15;margin:4px 0 4px;letter-spacing:-.01em;font-weight:900;color:#6d2c4b}
+h1{font-size:32px;line-height:1.15;margin:4px 0 4px;letter-spacing:-.01em;font-weight:900;color:#6d2c4b}
 .sub{color:var(--muted);font-size:15px;margin:0}
-.hero{padding:10px 2px 16px;animation:rise .6s cubic-bezier(.22,1,.36,1) both}
+.hero{padding:6px 2px 10px;animation:rise .6s cubic-bezier(.22,1,.36,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.kissbar{display:flex;gap:10px;margin:14px 0 4px}
+.kissbar{display:flex;gap:10px;margin:10px 0 2px}
 .stat{flex:1;background:var(--card);border:1.5px solid var(--line);
-border-radius:24px;padding:12px 14px;box-shadow:0 10px 26px rgba(255,140,180,.18)}
+border-radius:24px;padding:10px 14px;box-shadow:0 10px 26px rgba(255,140,180,.18)}
 .stat:first-child{background:linear-gradient(160deg,#ffe3ef,#fff5f8)}
 .stat b{font-size:24px;display:block;line-height:1.2;color:#6d2c4b}
 .stat span{font-size:13px;color:var(--muted)}
@@ -161,7 +161,12 @@ filter:drop-shadow(0 14px 30px rgba(241,78,140,.45))}
 
   <!-- HOME -->
   <section class="view on" id="v-home">
-    <div class="grid" id="subGrid"></div>
+    <div class="grid" id="subGrid">
+      <button class="subcard" onclick="startBatch(0)"><span class="ico">🧪</span><h3>无机化学</h3><p>溶液 · 平衡 · 元素</p><div class="ring"><i style="width:0%"></i></div><div class="prog">已刷 0/60 · 点这里刷10题</div></button>
+      <button class="subcard" onclick="startBatch(1)"><span class="ico">🌸</span><h3>天然药物学</h3><p>药材 · 成分 · 鉴定</p><div class="ring"><i style="width:0%"></i></div><div class="prog">已刷 0/60 · 点这里刷10题</div></button>
+      <button class="subcard" onclick="startBatch(2)"><span class="ico">🫀</span><h3>人体解剖生理学</h3><p>血液 · 循环 · 神经</p><div class="ring"><i style="width:0%"></i></div><div class="prog">已刷 0/60 · 点这里刷10题</div></button>
+      <button class="subcard" onclick="startBatch(3)"><span class="ico">🎀</span><h3>新生代英语</h3><p>词汇 · 语法 · 翻译</p><div class="ring"><i style="width:0%"></i></div><div class="prog">已刷 0/60 · 点这里刷10题</div></button>
+    </div>
     <p class="note">题目按教材知识点和大一期末常考范围出的模拟题，不是学校原题。<br>进度自动保存在这台手机里，断网也能刷。</p>
   </section>
 
