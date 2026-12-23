@@ -225,14 +225,109 @@ animation:heartpop .6s cubic-bezier(.34,2.2,.64,1) both}
 .pcta{transition:transform .28s cubic-bezier(.22,1,.36,1)}
 .pcta:active{transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){.pbar i{transition:none}.pcard,.badge.got,.pheart{animation:none}}
+
+/* ===== premium-v2 : Stringers signature layer =====
+   kinetic_typography + nebula-liquid-orb + card_3d_physics +
+   liquid-glass-floating-tabbar + numbers drum + celebration.
+   Springs: subject w15/z.84, press response.34/z.82,
+   drop head w17/z.66 tail w13/z.70, decor w20/z.42. */
+:root{--ink:#4a2138;--ink2:#6d2c4b;--paper:#fffaf7;--r:32px;
+--ease-spring:cubic-bezier(.22,1,.36,1);--ease-jelly:cubic-bezier(.34,1.56,.64,1);
+--shadow-luxe:0 1px 1px rgba(109,44,75,.05),0 8px 18px rgba(241,78,140,.10),0 24px 48px -12px rgba(183,124,180,.28),inset 0 1px 0 rgba(255,255,255,.9)}
+html,body{overflow-x:clip}
+body{background:
+ radial-gradient(900px 560px at 92% -10%,rgba(255,170,205,.5),transparent 60%),
+ radial-gradient(760px 620px at -18% 24%,rgba(205,184,255,.46),transparent 62%),
+ radial-gradient(720px 520px at 55% 112%,rgba(255,205,170,.5),transparent 62%),
+ linear-gradient(180deg,#fffaf8,#fff2f6 52%,#fbf1ff)}
+body::after{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.05;mix-blend-mode:multiply;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+#mol{opacity:.28}
+.wrap{max-width:580px;padding-left:18px;padding-right:18px}
+.hero{position:relative;padding:22px 4px 14px;isolation:isolate}
+#orb{position:absolute;z-index:-1;width:340px;height:340px;right:-92px;top:-74px;pointer-events:none;opacity:.95}
+.watermark{font-size:15px;letter-spacing:.34em;font-weight:800}
+h1{font-size:clamp(48px,14vw,68px);line-height:.98;letter-spacing:-.045em;font-weight:900;color:var(--ink);margin:10px 0 12px}
+h1 .ch{display:inline-block;transform-origin:50% 85%;animation:chin .72s var(--ease-jelly) both}
+h1 .ch:nth-child(2){color:#f14e8c}h1 .ch:nth-child(4){color:#a07be0}
+@keyframes chin{from{opacity:0;transform:translateY(26px) rotate(5deg) scale(.92)}to{opacity:1;transform:none}}
+.hero .sub{font-size:15px;line-height:1.75;color:#96657e;max-width:22em}
+.kissbar{gap:8px;margin-top:18px}
+.stat{border:1px solid rgba(255,255,255,.85);border-radius:24px;padding:13px 14px;background:linear-gradient(155deg,rgba(255,255,255,.92),rgba(255,238,246,.72));box-shadow:var(--shadow-luxe)}
+.stat b{font-size:23px;letter-spacing:-.03em;color:var(--ink)}
+.stat span{font-size:12px;letter-spacing:.04em}
+/* exam + cards: layered material, continuous-feel radius, inner light */
+.exambox,.card,.pcard{border:1px solid rgba(255,255,255,.9);border-radius:32px;background:linear-gradient(160deg,rgba(255,255,255,.94),rgba(255,240,247,.82) 58%,rgba(246,238,255,.88));box-shadow:var(--shadow-luxe)}
+.exambox{padding:20px}
+.exambox h2,.pcard h3{letter-spacing:-.02em;color:var(--ink)}
+.examrow{border:1px solid rgba(255,170,200,.34);border-radius:22px;background:linear-gradient(150deg,#fff,rgba(255,246,250,.86));box-shadow:0 6px 16px rgba(241,78,140,.08),inset 0 1px 0 #fff;transition:transform .28s var(--ease-spring)}
+.examrow:active{transform:scale(.975)}
+.grid{gap:14px;perspective:1100px}
+.subcard{border:1px solid rgba(255,255,255,.92);border-radius:30px;padding:19px;min-height:178px;transform-style:preserve-3d;will-change:transform;
+box-shadow:0 2px 3px rgba(109,44,75,.05),0 18px 34px -10px rgba(241,78,140,.26),0 34px 54px -24px rgba(160,123,224,.42),inset 0 1px 0 #fff,inset 0 -18px 30px rgba(255,255,255,.34)}
+.subcard::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
+background:radial-gradient(240px circle at var(--mx,50%) var(--my,20%),rgba(255,255,255,.72),rgba(255,255,255,.12) 42%,transparent 68%);opacity:var(--shine,0);transition:opacity .25s ease}
+.subcard::after{content:"✦";top:16px;right:18px;color:rgba(241,78,140,.5);transform:translateZ(34px)}
+.subcard .ico{width:58px;height:58px;border:1px solid rgba(255,255,255,.95);background:linear-gradient(145deg,#fff,#ffeef6);box-shadow:0 10px 22px rgba(241,78,140,.18),inset 0 1px 0 #fff;transform:translateZ(38px) rotate(-5deg)}
+.subcard h3{font-size:20px;letter-spacing:-.025em;color:var(--ink);transform:translateZ(28px)}
+.subcard p,.subcard .prog{transform:translateZ(20px)}
+.subcard .ring{height:8px;background:rgba(109,44,75,.09);box-shadow:inset 0 1px 2px rgba(109,44,75,.12);transform:translateZ(22px)}
+.subcard .ring i{background:linear-gradient(90deg,#ffb38a,#ff6fa5,#b79ced);box-shadow:0 2px 8px rgba(241,78,140,.35)}
+.btn{border-radius:999px;box-shadow:0 14px 30px -8px rgba(241,78,140,.52),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -8px 16px rgba(180,30,90,.16);transition:transform .28s var(--ease-spring)}
+.btn:active{transform:scale(.965)}
+.opt{border:1px solid rgba(255,170,200,.42);border-radius:24px;background:linear-gradient(155deg,#fff,rgba(255,247,250,.9));box-shadow:0 8px 20px rgba(241,78,140,.07),inset 0 1px 0 #fff;transition:transform .28s var(--ease-spring),border-color .18s ease,background .18s ease}
+.opt:active{transform:scale(.978)}
+/* view transition: spring rise + slight scale, direction aware */
+.view.on{animation:viewin .48s var(--ease-spring) both}
+@keyframes viewin{from{opacity:0;transform:translateY(18px) scale(.992)}to{opacity:1;transform:none}}
+/* floating liquid tabbar (glass #2; seg is #1) */
+.tabbar{border:1px solid rgba(255,255,255,.78);background:rgba(255,244,249,.58);padding:6px;
+box-shadow:0 18px 42px -10px rgba(160,80,140,.42),inset 0 1px 0 rgba(255,255,255,.9)}
+.tabbar .tabdrop{background:linear-gradient(135deg,#ff9ec0,#f14e8c 58%,#d94f9d);
+box-shadow:0 10px 24px rgba(241,78,140,.42),inset 0 1px 0 rgba(255,255,255,.7),inset 0 -6px 12px rgba(160,20,80,.18)}
+.tabbar button{min-height:52px;font-weight:800}
+.seg{border:1px solid rgba(255,255,255,.8);background:rgba(255,244,249,.58);box-shadow:0 14px 34px -12px rgba(160,80,140,.36),inset 0 1px 0 rgba(255,255,255,.9)}
+/* progress: liquid ring, drum, flowing bars, jelly badges, stacked cards */
+.phero{position:relative;overflow:hidden;padding:26px 20px 20px;text-align:center;
+background:radial-gradient(420px 300px at 85% -10%,rgba(255,183,213,.75),transparent 62%),radial-gradient(380px 320px at 0% 110%,rgba(205,184,255,.6),transparent 62%),linear-gradient(160deg,#fff8fa,#ffeef6 55%,#f4ecff)}
+.phero .ptitle{font-size:30px;letter-spacing:-.04em;color:var(--ink)}
+.ringwrap{width:216px;height:216px;margin-top:14px}
+.ringwrap svg{width:216px;height:216px;filter:drop-shadow(0 14px 22px rgba(241,78,140,.28))}
+.ringbg{stroke:rgba(109,44,75,.08);stroke-width:17}
+.ringfg{stroke-width:17}
+.ringmid .pct{font-size:58px;letter-spacing:-.055em;color:var(--ink);overflow:hidden}
+.ringmid .pct span{display:inline-block}
+.ringdrop{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;border-radius:58% 42% 55% 45%/48% 58% 42% 52%;
+background:radial-gradient(circle at 32% 28%,#fff 0 12%,#ffb8d2 28%,#f14e8c 72%);box-shadow:0 8px 18px rgba(241,78,140,.45),inset 0 1px 2px #fff;pointer-events:none}
+.ringhalo{position:absolute;inset:18px;border-radius:50%;border:1px dashed rgba(241,78,140,.28);animation:halospin 24s linear infinite;pointer-events:none}
+@keyframes halospin{to{transform:rotate(360deg)}}
+.pstat{border:1px solid rgba(255,255,255,.9);border-radius:22px;background:linear-gradient(155deg,rgba(255,255,255,.94),rgba(255,240,247,.78));box-shadow:0 10px 22px rgba(241,78,140,.10),inset 0 1px 0 #fff}
+.pstat b{color:var(--ink);letter-spacing:-.03em}
+.pbar{height:13px;background:rgba(109,44,75,.08);box-shadow:inset 0 1px 3px rgba(109,44,75,.14)}
+.pbar i{position:relative;overflow:hidden;box-shadow:0 3px 10px rgba(241,78,140,.28)}
+.pbar i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.75) 48%,transparent 72%);transform:translateX(-110%);animation:flow 2.6s ease-in-out infinite}
+@keyframes flow{55%,100%{transform:translateX(110%)}}
+.badge{border:1px solid rgba(255,255,255,.9);border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(255,240,247,.72));box-shadow:0 10px 20px rgba(160,123,224,.12),inset 0 1px 0 #fff}
+.badge.got{background:radial-gradient(120px 80px at 50% 0%,#fff7d9,transparent),linear-gradient(160deg,#fff3d9,#ffe3ef);animation:badgejelly .72s cubic-bezier(.34,2.05,.64,1) both}
+@keyframes badgejelly{0%{opacity:0;transform:translateY(18px) scale(.82) rotate(-4deg)}55%{opacity:1;transform:translateY(-4px) scale(1.06) rotate(2deg)}100%{opacity:1;transform:none}}
+.pcard{transform-origin:50% 0}
+#kiss{background:radial-gradient(640px 460px at 50% 42%,rgba(255,183,213,.82),rgba(255,240,246,.95) 72%)}
+.kissbox .bigheart{animation:beat 1.15s var(--ease-jelly) infinite}
+.wrongbox{border-radius:34px 34px 0 0;box-shadow:0 -24px 60px rgba(109,44,75,.30)}
+button:focus-visible{outline:3px solid rgba(241,78,140,.55);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){
+ h1 .ch,.ringhalo,.pbar i::after,.badge.got{animation:none!important}
+ #orb{display:none}.view.on{animation:none}
+}
+@media (prefers-reduced-transparency:reduce){.seg,.tabbar{background:rgba(255,244,249,.97)}}
 </style>
 </head>
 <body>
 <canvas id="mol"></canvas>
 <div class="wrap">
-  <header class="hero">
+  <header class="hero"><canvas id="orb" width="680" height="680" aria-hidden="true"></canvas>
     <div class="watermark">傻小猪猪复习专用</div>
-    <h1>药学冲刺</h1>
+    <h1 aria-label="药学冲刺"><span class="ch" style="animation-delay:0ms">药</span><span class="ch" style="animation-delay:70ms">学</span><span class="ch" style="animation-delay:140ms">冲</span><span class="ch" style="animation-delay:210ms">刺</span></h1>
     <p class="sub">无机化学 · 天然药物学 · 人体解剖生理学 · 新生代英语<br>大一期末常考题，每批10题，慢慢刷。</p>
     <div class="kissbar">
       <div class="stat"><b><span class="heart">♥</span> <span id="kissCount">0</span></b><span>老公的亲亲</span></div>
@@ -773,6 +868,159 @@ function renderProgress(){
 })();
 
 buildSeg();renderHome();moveTabDrop();
+</script>
+
+<script>
+/* premium-v2 enhancements: nebula-liquid-orb / card_3d_physics / drum / celebration */
+(function(){
+"use strict";
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* --- nebula liquid orb: canvas metaball-ish blobs, transform/opacity only --- */
+(function orb(){
+  const cv=document.getElementById("orb"); if(!cv||reduced)return;
+  const ctx=cv.getContext("2d"); let t0=performance.now(),raf;
+  const blobs=[
+    {r:150,c:"255,143,184",a:.62,s:.00042,p:0},
+    {r:118,c:"183,156,237",a:.52,s:.00031,p:2.1},
+    {r:92,c:"255,179,138",a:.55,s:.00053,p:4.2},
+    {r:64,c:"255,214,232",a:.75,s:.00068,p:1.2}
+  ];
+  function frame(now){
+    const t=now-t0; ctx.clearRect(0,0,680,680);
+    ctx.globalCompositeOperation="lighter";
+    for(const b of blobs){
+      const x=340+Math.cos(t*b.s+b.p)*86, y=330+Math.sin(t*b.s*1.23+b.p)*74;
+      const rr=b.r*(1+Math.sin(t*.0011+b.p)*.07);
+      const g=ctx.createRadialGradient(x-rr*.28,y-rr*.32,0,x,y,rr);
+      g.addColorStop(0,`rgba(255,255,255,${b.a*.75})`);
+      g.addColorStop(.38,`rgba(${b.c},${b.a})`);
+      g.addColorStop(1,`rgba(${b.c},0)`);
+      ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,rr,0,7); ctx.fill();
+    }
+    /* specular bead */
+    const sx=340+Math.cos(t*.00042)*86-58, sy=330+Math.sin(t*.00052)*74-66;
+    const sg=ctx.createRadialGradient(sx,sy,0,sx,sy,34);
+    sg.addColorStop(0,"rgba(255,255,255,.95)"); sg.addColorStop(1,"rgba(255,255,255,0)");
+    ctx.fillStyle=sg; ctx.beginPath(); ctx.arc(sx,sy,34,0,7); ctx.fill();
+    raf=requestAnimationFrame(frame);
+  }
+  raf=requestAnimationFrame(frame);
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden)cancelAnimationFrame(raf);
+    else{t0=performance.now();raf=requestAnimationFrame(frame)}
+  });
+})();
+/* --- 3D tilt subject cards: pointer/touch drag, spring back w15/z.84 --- */
+function bindTilt(){
+  if(reduced)return;
+  document.querySelectorAll(".subcard").forEach(card=>{
+    if(card.dataset.tilt)return; card.dataset.tilt="1";
+    let rx={x:0,v:0},ry={x:0,v:0},tx=0,ty=0,raf=null,down=null,moved=false;
+    function loop(){
+      let last=performance.now();
+      cancelAnimationFrame(raf);
+      (function frame(now){
+        let dt=Math.min((now-last)/1000,.05);last=now;
+        const steps=Math.max(1,Math.ceil(dt/.002)),h=dt/steps,w=15,z=.84;
+        for(let i=0;i<steps;i++){
+          rx.v+=(w*w*(tx-rx.x)-2*z*w*rx.v)*h;rx.x+=rx.v*h;
+          ry.v+=(w*w*(ty-ry.x)-2*z*w*ry.v)*h;ry.x+=ry.v*h;
+        }
+        card.style.transform=`perspective(900px) rotateX(${rx.x.toFixed(2)}deg) rotateY(${ry.x.toFixed(2)}deg) translateY(-2px)`;
+        if(Math.abs(tx-rx.x)>.02||Math.abs(ty-ry.x)>.02||Math.abs(rx.v)>.05||Math.abs(ry.v)>.05)
+          raf=requestAnimationFrame(frame);
+        else if(tx===0&&ty===0){card.style.transform="";card.style.setProperty("--shine",0)}
+      })(last);
+    }
+    function point(e){
+      const r=card.getBoundingClientRect();
+      const px=(e.clientX-r.left)/r.width, py=(e.clientY-r.top)/r.height;
+      ty=(px-.5)*13; tx=(.5-py)*11;
+      card.style.setProperty("--mx",(px*100)+"%");
+      card.style.setProperty("--my",(py*100)+"%");
+      card.style.setProperty("--shine",1); loop();
+    }
+    card.addEventListener("pointerdown",e=>{down={x:e.clientX,y:e.clientY};moved=false;point(e)});
+    card.addEventListener("pointermove",e=>{
+      if(e.pointerType==="mouse"||down){
+        if(down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>14)moved=true;
+        point(e);
+      }
+    });
+    const release=()=>{down=null;tx=0;ty=0;loop()};
+    card.addEventListener("pointerup",release);
+    card.addEventListener("pointercancel",release);
+    card.addEventListener("pointerleave",()=>{if(!down)release()});
+    card.addEventListener("click",e=>{if(moved){e.preventDefault();e.stopImmediatePropagation();moved=false}},true);
+  });
+}
+const _renderHome=renderHome;
+renderHome=function(){_renderHome();bindTilt()};
+bindTilt();
+/* --- progress: liquid drop on ring endpoint (head/tail springs) + drum --- */
+const _renderProgress=renderProgress;
+renderProgress=function(){
+  _renderProgress();
+  const wrap=document.querySelector(".ringwrap"); if(!wrap)return;
+  const halo=document.createElement("div");halo.className="ringhalo";wrap.prepend(halo);
+  const drop=document.createElement("div");drop.className="ringdrop";wrap.appendChild(drop);
+  const total=DATA.reduce((a,d)=>a+d.questions.length,0);
+  const pct=total?totalDone()/total*100:0;
+  let head={x:0,v:0},tail={x:0,v:0},last=performance.now();
+  const R=85; /* 216px wrap, ring r74 in 188 viewBox scaled */
+  function place(){
+    const a=(tail.x/100)*Math.PI*2-Math.PI/2;
+    const stretch=1+Math.min(.55,Math.abs(head.x-tail.x)*.035);
+    drop.style.transform=`translate(${Math.cos(a)*R}px,${Math.sin(a)*R}px) rotate(${a+Math.PI/2}rad) scale(${stretch},${2-stretch> .72?2-stretch:.72})`;
+  }
+  if(reduced){head.x=tail.x=pct;place();return}
+  (function frame(now){
+    let dt=Math.min((now-last)/1000,.05);last=now;
+    const steps=Math.max(1,Math.ceil(dt/.002)),h=dt/steps;
+    for(let i=0;i<steps;i++){
+      head.v+=(17*17*(pct-head.x)-2*.66*17*head.v)*h;head.x+=head.v*h;
+      tail.v+=(13*13*(head.x-tail.x)-2*.70*13*tail.v)*h;tail.x+=tail.v*h;
+    }
+    place();
+    const pctEl=document.getElementById("pctNum");
+    if(pctEl)pctEl.style.transform=`translateY(${Math.max(-8,Math.min(8,(pct-head.x)*.22))}px)`;
+    if(Math.abs(pct-tail.x)>.05||Math.abs(tail.v)>.05)requestAnimationFrame(frame);
+    else{tail.x=pct;place();if(pctEl)pctEl.style.transform=""}
+  })(last);
+};
+/* --- celebration: restrained canvas hearts/sparkles (<=42, <1s life) --- */
+const _burst=burst;
+burst=function(){
+  if(reduced)return;
+  const cv=document.createElement("canvas");
+  cv.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45";
+  cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;
+  document.body.appendChild(cv);
+  const ctx=cv.getContext("2d");ctx.scale(devicePixelRatio,devicePixelRatio);
+  const cx=innerWidth/2,cy=innerHeight*.42,colors=["#ff6fa5","#ffb38a","#ffc94d","#b79ced","#7fe3c0"];
+  const ps=Array.from({length:42},(_,i)=>{
+    const a=Math.random()*Math.PI*2,sp=90+Math.random()*260;
+    return{x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-150,r:2.5+Math.random()*4.5,
+      c:colors[i%5],heart:i%5===0,rot:Math.random()*6,vr:(Math.random()-.5)*9,life:0};
+  });
+  let last=performance.now();
+  (function frame(now){
+    let dt=Math.min((now-last)/1000,.033);last=now;
+    ctx.clearRect(0,0,innerWidth,innerHeight);
+    let alive=false;
+    for(const p of ps){
+      p.life+=dt;if(p.life>1)continue;alive=true;
+      p.vy+=520*dt;p.vx*=.985;p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);
+      ctx.globalAlpha=Math.max(0,1-p.life);ctx.fillStyle=p.c;
+      if(p.heart){ctx.font=(p.r*3.4)+"px serif";ctx.textAlign="center";ctx.fillText("♥",0,p.r)}
+      else{ctx.beginPath();ctx.arc(0,0,p.r,0,7);ctx.fill()}
+      ctx.restore();
+    }
+    if(alive)requestAnimationFrame(frame);else cv.remove();
+  })(last);
+};
+})();
 </script>
 </body>
 </html>
