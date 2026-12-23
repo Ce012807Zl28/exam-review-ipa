@@ -141,6 +141,8 @@ filter:drop-shadow(0 14px 30px rgba(241,78,140,.45))}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
 .confetti i{position:absolute;top:-14px;width:9px;height:13px;border-radius:60% 0 60% 0;animation:fall linear both}
 @keyframes fall{to{transform:translateY(110vh) rotate(680deg);opacity:.2}}
+.examline{margin:2px 4px 14px;text-align:center;font-size:15px;font-weight:800;color:#c2255c;background:linear-gradient(150deg,rgba(255,255,255,.92),rgba(255,227,239,.85));border:1px solid rgba(255,170,200,.45);border-radius:999px;padding:10px 14px;box-shadow:0 8px 20px rgba(241,78,140,.12),inset 0 1px 0 #fff;animation:rise .55s cubic-bezier(.22,1,.36,1) both}
+.pexamline{margin:8px 2px 0;font-size:12.5px;line-height:1.6;color:var(--muted);text-align:center}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 @media (prefers-reduced-transparency:reduce){.seg,.tabbar{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,240,246,.96)}}
 
@@ -328,34 +330,18 @@ button:focus-visible{outline:3px solid rgba(241,78,140,.55);outline-offset:3px}
   <header class="hero"><canvas id="orb" width="680" height="680" aria-hidden="true"></canvas>
     <div class="watermark">傻小猪猪复习专用</div>
     <h1 aria-label="药学冲刺"><span class="ch" style="animation-delay:0ms">药</span><span class="ch" style="animation-delay:70ms">学</span><span class="ch" style="animation-delay:140ms">冲</span><span class="ch" style="animation-delay:210ms">刺</span></h1>
-    <p class="sub">无机化学 · 天然药物学 · 人体解剖生理学 · 新生代英语<br>大一期末常考题，每批10题，慢慢刷。</p>
-    <div class="kissbar">
-      <div class="stat"><b><span class="heart">♥</span> <span id="kissCount">0</span></b><span>老公的亲亲</span></div>
-      <div class="stat"><b id="streakNow">0 连对</b><span>连对5题收获亲亲</span></div>
-      <div class="stat"><b id="doneNow">0/241</b><span>已刷题目</span></div>
-    </div>
+    <p class="sub">大一期末常考题，每批10题，慢慢刷。</p>
   </header>
 
   <!-- HOME -->
   <section class="view on" id="v-home">
-    <div class="exambox" id="examBox">
-      <h2>🎀 考试倒计时</h2>
-      <p class="tip" id="examTip">先刷天然药物学和无机化学，这两科最先考，刷完再看后面两科。</p>
-      <div id="examList">
-        <button class="examrow" onclick="startBatch(1)"><span class="ord">1</span><span class="mid"><b>天然药物学</b><span>12月30日 周三 10:20-11:50 · 8号教学楼8101</span></span><span class="days">点我刷</span></button>
-        <button class="examrow" onclick="startBatch(0)"><span class="ord">2</span><span class="mid"><b>无机化学</b><span>12月31日 周四 10:20-11:50 · 8号教学楼8101</span></span><span class="days">点我刷</span></button>
-        <button class="examrow" onclick="startBatch(2)"><span class="ord">3</span><span class="mid"><b>人体解剖生理学</b><span>1月4日 周一 14:30-16:00 · 8号教学楼9302</span></span><span class="days">点我刷</span></button>
-        <button class="examrow" onclick="startBatch(3)"><span class="ord">4</span><span class="mid"><b>大学英语I</b><span>1月5日 周二 8:30-10:00 · 考场按班级通知</span></span><span class="days">点我刷</span></button>
-      </div>
-      <p class="idnote">记得带贴照片的学生证，提前到考场哦。</p>
-    </div>
+    <p class="examline" id="examLine">🎀 最近考试还有6天 · 先刷天然药物学</p>
     <div class="grid" id="subGrid">
-      <button class="subcard" onclick="startBatch(1)"><span class="ico">🌸</span><h3>天然药物学<span class="exambadge pri">第1考 · 先刷</span></h3><p>12月30日考 · 药材成分鉴定</p><div class="ring"><i style="width:0%"></i></div><div class="prog">已刷 0/60 · 点这里刷10题</div></button>
-      <button class="subcard" onclick="startBatch(0)"><span class="ico">🧪</span><h3>无机化学<span class="exambadge pri">第2考 · 先刷</span></h3><p>12月31日考 · 只考划线重点</p><div class="ring"><i style="width:0%"></i></div><div class="prog">已刷 0/61 · 点这里刷10题</div></button>
-      <button class="subcard" onclick="startBatch(2)"><span class="ico">🫀</span><h3>人体解剖生理学<span class="exambadge">第3考</span></h3><p>1月4日考 · 血液循环神经</p><div class="ring"><i style="width:0%"></i></div><div class="prog">已刷 0/60 · 点这里刷10题</div></button>
-      <button class="subcard" onclick="startBatch(3)"><span class="ico">🎀</span><h3>新生代英语<span class="exambadge">第4考</span></h3><p>1月5日考 · 词汇语法翻译</p><div class="ring"><i style="width:0%"></i></div><div class="prog">已刷 0/60 · 点这里刷10题</div></button>
+      <button class="subcard" onclick="startBatch(1)"><span class="ico">🌸</span><h3>天然药物学<span class="exambadge pri">第1考 · 先刷</span></h3><p>药材 · 成分 · 鉴定</p><div class="ring"><i style="width:0%"></i></div><div class="prog">已刷 0/60 · 点这里刷10题</div></button>
+      <button class="subcard" onclick="startBatch(0)"><span class="ico">🧪</span><h3>无机化学<span class="exambadge pri">第2考 · 先刷</span></h3><p>只考划线重点</p><div class="ring"><i style="width:0%"></i></div><div class="prog">已刷 0/61 · 点这里刷10题</div></button>
+      <button class="subcard" onclick="startBatch(2)"><span class="ico">🫀</span><h3>人体解剖生理学<span class="exambadge">第3考</span></h3><p>血液 · 循环 · 神经</p><div class="ring"><i style="width:0%"></i></div><div class="prog">已刷 0/60 · 点这里刷10题</div></button>
+      <button class="subcard" onclick="startBatch(3)"><span class="ico">🎀</span><h3>新生代英语<span class="exambadge">第4考</span></h3><p>词汇 · 语法 · 翻译</p><div class="ring"><i style="width:0%"></i></div><div class="prog">已刷 0/60 · 点这里刷10题</div></button>
     </div>
-    <button class="btn pink progbtn pcta" onclick="show('progress')">💗 看看我的进度 · 学了多少啦</button>
     <p class="note">题目按教材知识点和大一期末常考范围出的模拟题，不是学校原题。<br>进度自动保存在这台手机里，断网也能刷。</p>
   </section>
 
@@ -455,18 +441,15 @@ function totalDone(){return Object.keys(S.done).length}
 function wrongIds(){return Object.keys(S.wrong).filter(k=>S.wrong[k])}
 
 function renderStats(){
-  $("kissCount").textContent=S.kisses;
-  $("streakNow").textContent=S.streak+" 连对";
-  $("doneNow").textContent=totalDone()+"/241";
   const w=wrongIds().length;
   $("wrongN").style.display=w?"inline-grid":"none";$("wrongN").textContent=w;
 }
 
 const EXAMS=[
- {si:1,name:"天然药物学",label:"12月30日 周三 10:20-11:50 · 8号教学楼8101",start:"2026-12-30T10:20:00",end:"2026-12-30T11:50:00"},
- {si:0,name:"无机化学",label:"12月31日 周四 10:20-11:50 · 8号教学楼8101",start:"2026-12-31T10:20:00",end:"2026-12-31T11:50:00"},
- {si:2,name:"人体解剖生理学",label:"1月4日 周一 14:30-16:00 · 8号教学楼9302",start:"2027-01-04T14:30:00",end:"2027-01-04T16:00:00"},
- {si:3,name:"大学英语I",label:"1月5日 周二 8:30-10:00 · 考场按班级通知",start:"2027-01-05T08:30:00",end:"2027-01-05T10:00:00"}
+ {si:1,name:"天然药物学",start:"2026-12-30T10:20:00",end:"2026-12-30T11:50:00"},
+ {si:0,name:"无机化学",start:"2026-12-31T10:20:00",end:"2026-12-31T11:50:00"},
+ {si:2,name:"人体解剖生理学",start:"2027-01-04T14:30:00",end:"2027-01-04T16:00:00"},
+ {si:3,name:"大学英语I",start:"2027-01-05T08:30:00",end:"2027-01-05T10:00:00"}
 ];
 const EXAM_ORDER=[1,0,2,3];
 function examDays(e){
@@ -480,15 +463,10 @@ function examDays(e){
   return{txt:"还有"+d+"天",done:false};
 }
 function renderExams(){
-  const box=$("examList");if(!box)return;
-  box.innerHTML=EXAMS.map((e,i)=>{const r=examDays(e);
-    return `<button class="examrow${r.done?" done":""}" onclick="startBatch(${e.si})"><span class="ord">${i+1}</span><span class="mid"><b>${e.name}</b><span>${e.label}</span></span><span class="days">${r.txt}</span></button>`;
-  }).join("");
+  const el=$("examLine");if(!el)return;
   const next=EXAMS.find(e=>!examDays(e).done);
-  const tip=$("examTip");
-  if(tip)tip.textContent=!next?"四科都考完啦，辛苦啦，好好休息。":
-    (next.si===1||next.si===0)?"先刷天然药物学和无机化学，这两科最先考，刷完再看后面两科。":
-    "下一科考"+next.name+"，先刷这一科，错题再过一遍。";
+  el.textContent=!next?"🎀 四科都考完啦，辛苦啦，好好休息。":
+    "🎀 最近考试"+examDays(next).txt+" · 先刷"+next.name;
 }
 function renderHome(){
   $("subGrid").innerHTML=EXAM_ORDER.map((si,idx)=>{
@@ -778,7 +756,7 @@ function renderProgress(){
       <span class="pexam">第${idx+1}考 · ${r.txt}</span>
       <span class="pnum">${st.done}/${st.total}</span></div>
       <div class="pbar"><i data-w="${st.pct}" style="background:linear-gradient(90deg,${["#ffb38a,#ff6fa5","#7fe3c0,#2fb98a","#ff9db8,#f2607e","#c9b3ff,#8f6fe8"][si]})"></i></div>
-      <div class="pmeta">已刷 ${st.pct}% · 答对 ${st.right} 题 · 正确率 ${st.done?st.acc+"%":"—"} · 错题 ${st.wrong} 题<br>${e.label} · ${status}</div>
+      <div class="pmeta">已刷 ${st.pct}% · 答对 ${st.right} 题 · 正确率 ${st.done?st.acc+"%":"—"} · 错题 ${st.wrong} 题 · ${status}</div>
     </div>`;
   }).join("");
   const anyFull=DATA.some((d,si)=>subjStats(si).done===d.questions.length);
@@ -798,6 +776,7 @@ function renderProgress(){
   <div class="pcard phero" style="animation-delay:0ms">
     <p class="ptitle">💗 我的进度</p>
     <p class="psub">${cheer}</p>
+    <p class="pexamline">🎀 12/30 天然 10:20·8101 ｜ 12/31 无机 10:20·8101 ｜ 1/4 解剖 14:30·9302 ｜ 1/5 英语 8:30·考场按班级通知 · 带贴照片学生证</p>
     <div class="ringwrap">
       <span class="pheart" style="left:-6px;top:16px;animation-delay:.35s">💗</span>
       <span class="pheart" style="right:-4px;top:52px;animation-delay:.5s">🎀</span>
