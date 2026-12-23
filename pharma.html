@@ -171,6 +171,60 @@ filter:drop-shadow(0 14px 30px rgba(241,78,140,.45))}
 .wrongbox .ans{background:#e9f9f1;border:1.5px solid #a9e6cd;color:#176b4d;border-radius:18px;padding:12px 14px;font-weight:700;line-height:1.55}
 .wrongbox .why{color:#6b4257;line-height:1.7;margin:14px 2px}
 .wrongbox .memo{background:#fff3d9;border:1.5px dashed #f2c14e;color:#7a5410;border-radius:18px;padding:12px 14px;line-height:1.6;font-weight:700;margin:0 0 16px}
+
+/* ===== progress page (Stringers springs) ===== */
+/* tab drop: head spring w17/z.66, tail w13/z.70 via JS rAF */
+.tabbar .tabdrop{position:absolute;top:5px;bottom:5px;left:5px;width:80px;border-radius:999px;pointer-events:none;
+background:linear-gradient(135deg,#ff8fb8,#f14e8c);box-shadow:0 6px 16px rgba(241,78,140,.35),inset 0 1px 0 rgba(255,255,255,.55)}
+.tabbar button{position:relative;z-index:1;transition:color .25s ease,transform .28s cubic-bezier(.22,1,.36,1)}
+.tabbar button.on{background:none;box-shadow:none;color:#fff}
+.tabbar button:active{transform:scale(.94)}
+.progbtn{margin-top:12px}
+.pcard{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:18px;
+box-shadow:0 14px 32px rgba(255,140,180,.16);margin-bottom:12px;
+animation:pcardin .55s cubic-bezier(.22,1,.36,1) both} /* subject zeta .84 / response .42 approx */
+@keyframes pcardin{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}
+.pcard h3{margin:0 0 12px;font-size:19px;color:#6d2c4b}
+.phero{background:linear-gradient(160deg,#ffe3ef,#fff7fa 55%,#f3eaff);text-align:center;padding:22px 18px 18px}
+.phero .ptitle{font-size:22px;font-weight:900;color:#6d2c4b;margin:0}
+.phero .psub{color:var(--muted);font-size:14px;margin:4px 0 6px}
+.ringwrap{position:relative;width:188px;height:188px;margin:8px auto 4px}
+.ringwrap svg{transform:rotate(-90deg)}
+.ringbg{fill:none;stroke:rgba(255,170,200,.3);stroke-width:15}
+.ringfg{fill:none;stroke:url(#ringGrad);stroke-width:15;stroke-linecap:round}
+.ringmid{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ringmid .pct{font-size:46px;font-weight:900;color:#6d2c4b;line-height:1;font-variant-numeric:tabular-nums}
+.ringmid .pct small{font-size:22px;color:var(--deep)}
+.ringmid .plabel{color:var(--muted);font-size:13px;margin-top:4px}
+.pheart{position:absolute;font-size:22px;animation:heartpop .6s cubic-bezier(.34,2.2,.64,1) both} /* decor zeta .45 jelly */
+@keyframes heartpop{from{opacity:0;transform:scale(0) rotate(-30deg)}to{opacity:1;transform:scale(1) rotate(8deg)}}
+.pstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.pstat{background:rgba(255,255,255,.85);border:1.5px solid rgba(255,150,185,.4);border-radius:20px;padding:10px 4px}
+.pstat b{display:block;font-size:21px;color:#6d2c4b;line-height:1.15;font-variant-numeric:tabular-nums}
+.pstat span{font-size:12px;color:var(--muted)}
+.psubj{margin-bottom:14px}
+.psubj:last-child{margin-bottom:2px}
+.psubj .prow{display:flex;align-items:baseline;gap:8px}
+.psubj .prow b{font-size:17px;color:#6d2c4b}
+.psubj .prow .pexam{font-size:12px;color:#fff;background:#ff8a5c;border-radius:999px;padding:2px 8px;font-weight:800;white-space:nowrap}
+.psubj .prow .pnum{margin-left:auto;font-weight:900;color:#d6336c;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pbar{height:12px;border-radius:99px;background:rgba(255,170,200,.28);overflow:hidden;margin:7px 0 5px}
+.pbar i{display:block;height:100%;width:0;border-radius:99px;
+transition:width .7s cubic-bezier(.34,1.25,.4,1)} /* zeta .66-ish overshoot */
+.psubj .pmeta{font-size:13px;color:var(--muted);line-height:1.5}
+.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.badge{text-align:center;border-radius:20px;padding:12px 2px 9px;border:1.5px solid rgba(255,150,185,.35);
+background:rgba(255,255,255,.7);opacity:.42;filter:grayscale(.7);
+transition:transform .28s cubic-bezier(.22,1,.36,1)} /* press response .34 */
+.badge:active{transform:scale(.93)}
+.badge.got{opacity:1;filter:none;background:linear-gradient(160deg,#fff3d9,#ffe9f2);border-color:rgba(242,193,78,.65);
+animation:heartpop .6s cubic-bezier(.34,2.2,.64,1) both}
+.badge .bico{font-size:27px;display:block;line-height:1.25}
+.badge span{font-size:12px;color:#6d2c4b;font-weight:700;display:block;line-height:1.3}
+.badge small{font-size:11px;color:var(--muted);display:block;line-height:1.3}
+.pcta{transition:transform .28s cubic-bezier(.22,1,.36,1)}
+.pcta:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){.pbar i{transition:none}.pcard,.badge.got,.pheart{animation:none}}
 </style>
 </head>
 <body>
@@ -206,6 +260,7 @@ filter:drop-shadow(0 14px 30px rgba(241,78,140,.45))}
       <button class="subcard" onclick="startBatch(2)"><span class="ico">🫀</span><h3>人体解剖生理学<span class="exambadge">第3考</span></h3><p>1月4日考 · 血液循环神经</p><div class="ring"><i style="width:0%"></i></div><div class="prog">已刷 0/60 · 点这里刷10题</div></button>
       <button class="subcard" onclick="startBatch(3)"><span class="ico">🎀</span><h3>新生代英语<span class="exambadge">第4考</span></h3><p>1月5日考 · 词汇语法翻译</p><div class="ring"><i style="width:0%"></i></div><div class="prog">已刷 0/60 · 点这里刷10题</div></button>
     </div>
+    <button class="btn pink progbtn pcta" onclick="show('progress')">💗 看看我的进度 · 学了多少啦</button>
     <p class="note">题目按教材知识点和大一期末常考范围出的模拟题，不是学校原题。<br>进度自动保存在这台手机里，断网也能刷。</p>
   </section>
 
@@ -245,6 +300,11 @@ filter:drop-shadow(0 14px 30px rgba(241,78,140,.45))}
     <div id="kpList"></div>
   </section>
 
+  <!-- PROGRESS -->
+  <section class="view" id="v-progress">
+    <div id="progBox"></div>
+  </section>
+
   <!-- WRONG -->
   <section class="view" id="v-wrong">
     <div id="wrongBox"></div>
@@ -252,8 +312,10 @@ filter:drop-shadow(0 14px 30px rgba(241,78,140,.45))}
 </div>
 
 <nav class="tabbar" id="tabbar">
+  <div class="tabdrop" id="tabDrop"></div>
   <button data-v="home" class="on">🌷 首页</button>
   <button data-v="kp">📖 知识点</button>
+  <button data-v="progress">💗 进度</button>
   <button data-v="wrong">✏️ 错题<span class="n" id="wrongN" style="display:none"></span></button>
 </nav>
 
@@ -285,9 +347,10 @@ const DATA = [{"subject": "无机化学", "knowledge": [{"chapter": "老师划�
 const ICONS=["🧪","🌸","🫀","🎀"];
 const DESC=["只考老师划线重点","药材 · 成分 · 鉴定","血液 · 循环 · 神经","词汇 · 语法 · 翻译"];
 const KEY="pharmaReviewV1";
-let S={done:{},wrong:{},kisses:0,streak:0};
+let S={done:{},wrong:{},kisses:0,streak:0,best:0};
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
 if(S.v!==2){const remap=o=>{const n={};Object.keys(o||{}).forEach(k=>{const[a,b]=k.split("-").map(Number);if(a===0){if(b<=46)n[k]=o[k];else if(b>=107&&b<=120)n["0-"+(b-60)]=o[k];}else n[k]=o[k];});return n;};S.done=remap(S.done);S.wrong=remap(S.wrong);S.v=2;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+S.best=Math.max(S.best||0,S.streak||0,S.kisses>0?5:0);
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -352,6 +415,8 @@ function show(v){
   if(v==="home")renderHome();
   if(v==="kp")renderKp();
   if(v==="wrong")renderWrong();
+  if(v==="progress")renderProgress();
+  moveTabDrop();
 }
 document.querySelectorAll("#tabbar button").forEach(b=>b.onclick=()=>show(b.dataset.v));
 
@@ -414,7 +479,7 @@ $("wrongPop").addEventListener("click",e=>{if(e.target.id==="wrongPop")$("wrongP
 function feedback(right,explainHtml){
   const{si,qi}=batch[bPos],q=DATA[si].questions[qi],id=qid(si,qi);
   S.done[id]=right;
-  if(right){delete S.wrong[id];bRight++;S.streak++}else{S.wrong[id]=1;S.streak=0}
+  if(right){delete S.wrong[id];bRight++;S.streak++;S.best=Math.max(S.best||0,S.streak)}else{S.wrong[id]=1;S.streak=0}
   save();renderStats();
   $("qStreak").textContent=S.streak>0?"🔥 "+S.streak+" 连对":"";
   $("fb").innerHTML=`<div class="explain ${right?"ok":"no"}"><b>${right?"✅ 答对了":"❌ 答错了，记进错题本"}</b>${explainHtml}</div>
@@ -543,6 +608,147 @@ function renderWrong(){
     <p class="note">刷对了就自动移出错题本。</p></div>`;
 }
 
+
+/* ---------- Stringers springs ---------- */
+const REDUCED=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* damped oscillator x''+2ζωx'+ω²(target-x)=0, substeps ~480Hz */
+function springAnim(from,to,w,z,onUpdate,onDone){
+  if(REDUCED){onUpdate(to);if(onDone)onDone();return}
+  let x=from,v=0,last=performance.now();
+  (function frame(now){
+    let dt=Math.min((now-last)/1000,.05);last=now;
+    const steps=Math.max(1,Math.ceil(dt/0.002)),h=dt/steps;
+    for(let i=0;i<steps;i++){v+=(w*w*(to-x)-2*z*w*v)*h;x+=v*h}
+    if(Math.abs(to-x)<Math.abs(to-from)*.001+.01&&Math.abs(v)<.01){onUpdate(to);if(onDone)onDone();return}
+    onUpdate(x);requestAnimationFrame(frame);
+  })(last);
+}
+/* liquid tab drop: head edge w17/ζ.66, tail edge w13/ζ.70 (liquid-glass-floating-tabbar) */
+let dropL=null,dropR=null,dropAnim=null;
+function moveTabDrop(){
+  const bar=$("tabbar"),drop=$("tabDrop"),btn=bar.querySelector("button.on");
+  if(!btn)return;
+  const tL=btn.offsetLeft,tR=btn.offsetLeft+btn.offsetWidth;
+  if(dropL===null||REDUCED){dropL=tL;dropR=tR;drop.style.left=tL+"px";drop.style.width=(tR-tL)+"px";return}
+  if(dropAnim)cancelAnimationFrame(dropAnim);
+  const dir=(tL+tR)/2>=(dropL+dropR)/2?1:-1; /* moving right: right edge is head */
+  let l={x:dropL,v:0},r={x:dropR,v:0},last=performance.now();
+  const lp=dir>0?{w:13,z:.70}:{w:17,z:.66}, rp=dir>0?{w:17,z:.66}:{w:13,z:.70};
+  (function frame(now){
+    let dt=Math.min((now-last)/1000,.05);last=now;
+    const steps=Math.max(1,Math.ceil(dt/0.002)),h=dt/steps;
+    for(let i=0;i<steps;i++){
+      l.v+=(lp.w*lp.w*(tL-l.x)-2*lp.z*lp.w*l.v)*h;l.x+=l.v*h;
+      r.v+=(rp.w*rp.w*(tR-r.x)-2*rp.z*rp.w*r.v)*h;r.x+=r.v*h;
+    }
+    dropL=l.x;dropR=r.x;
+    drop.style.left=Math.min(l.x,r.x)+"px";
+    drop.style.width=Math.max(20,Math.abs(r.x-l.x))+"px";
+    if(Math.abs(tL-l.x)>.4||Math.abs(tR-r.x)>.4||Math.abs(l.v)>4||Math.abs(r.v)>4)
+      dropAnim=requestAnimationFrame(frame);
+    else{dropL=tL;dropR=tR;drop.style.left=tL+"px";drop.style.width=(tR-tL)+"px"}
+  })(last);
+}
+window.addEventListener("resize",()=>{dropL=null;moveTabDrop()});
+
+/* ---------- progress page ---------- */
+function subjStats(si){
+  let done=0,right=0,wrong=0;
+  DATA[si].questions.forEach((q,qi)=>{const id=qid(si,qi);
+    if(id in S.done){done++;if(S.done[id])right++}
+    if(S.wrong[id])wrong++;});
+  return{done,right,wrong,total:DATA[si].questions.length,
+    acc:done?Math.round(right/done*100):0,pct:Math.round(done/DATA[si].questions.length*100)};
+}
+function renderProgress(){
+  const total=DATA.reduce((a,d)=>a+d.questions.length,0);
+  const done=totalDone();
+  const right=Object.values(S.done).filter(Boolean).length;
+  const acc=done?Math.round(right/done*100):0;
+  const pct=total?done/total*100:0;
+  const wrongN=wrongIds().length;
+  const best=Math.max(S.best||0,S.streak||0,S.kisses>0?5:0);
+  const cheer=done===0?"还没开始刷，点首页任意一科，刷10题就来啦。":
+    pct>=100?"全刷完啦！考前把错题再过一遍，稳稳的。":
+    pct>=60?"已经过半啦，状态超棒，继续冲。":
+    pct>=25?"进度在涨，错题记得回头刷一遍哦。":
+    "开了个好头，每天刷几批，考前正好刷完。";
+  const C=2*Math.PI*74;
+  const subjHtml=EXAM_ORDER.map((si,idx)=>{
+    const d=DATA[si],st=subjStats(si),e=EXAMS[idx],r=examDays(e);
+    const status=r.done?"已考完":st.done===st.total?"全刷完，考前过错题":
+      st.done===0?"还没开始":st.wrong>0?"刷题中 · 错题待清":"刷题中 · 状态不错";
+    return `<div class="psubj">
+      <div class="prow"><span style="font-size:20px">${ICONS[si]}</span><b>${esc(d.subject)}</b>
+      <span class="pexam">第${idx+1}考 · ${r.txt}</span>
+      <span class="pnum">${st.done}/${st.total}</span></div>
+      <div class="pbar"><i data-w="${st.pct}" style="background:linear-gradient(90deg,${["#ffb38a,#ff6fa5","#7fe3c0,#2fb98a","#ff9db8,#f2607e","#c9b3ff,#8f6fe8"][si]})"></i></div>
+      <div class="pmeta">已刷 ${st.pct}% · 答对 ${st.right} 题 · 正确率 ${st.done?st.acc+"%":"—"} · 错题 ${st.wrong} 题<br>${e.label} · ${status}</div>
+    </div>`;
+  }).join("");
+  const anyFull=DATA.some((d,si)=>subjStats(si).done===d.questions.length);
+  const badges=[
+    ["🌱","第一次刷题","刷1题",done>=1],
+    ["🔥","连对5题","收获亲亲",best>=5],
+    ["💋","亲亲×3","连对三次",S.kisses>=3],
+    ["🎯","正确率80%","刷满10题",done>=10&&acc>=80],
+    ["🌸","刷完一科","整科完成",anyFull],
+    ["✨","错题清零","刷20题无错",done>=20&&wrongN===0],
+    ["🏃","进度过半","刷满121题",done>=121],
+    ["👑","全部刷完","241题",done>=total],
+  ];
+  const badgeHtml=badges.map((b,i)=>
+    `<div class="badge${b[3]?" got":""}" style="animation-delay:${i*60}ms"><span class="bico">${b[3]?b[0]:"🔒"}</span><span>${b[1]}</span><small>${b[2]}</small></div>`).join("");
+  $("progBox").innerHTML=`
+  <div class="pcard phero" style="animation-delay:0ms">
+    <p class="ptitle">💗 我的进度</p>
+    <p class="psub">${cheer}</p>
+    <div class="ringwrap">
+      <span class="pheart" style="left:-6px;top:16px;animation-delay:.35s">💗</span>
+      <span class="pheart" style="right:-4px;top:52px;animation-delay:.5s">🎀</span>
+      <span class="pheart" style="right:14px;bottom:2px;animation-delay:.65s">✨</span>
+      <svg width="188" height="188" viewBox="0 0 188 188">
+        <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffb38a"/><stop offset=".55" stop-color="#ff6fa5"/><stop offset="1" stop-color="#b79ced"/>
+        </linearGradient></defs>
+        <circle class="ringbg" cx="94" cy="94" r="74"></circle>
+        <circle class="ringfg" id="ringFg" cx="94" cy="94" r="74"
+          stroke-dasharray="${C}" stroke-dashoffset="${C}"></circle>
+      </svg>
+      <div class="ringmid"><div class="pct"><span id="pctNum">0</span><small>%</small></div>
+      <div class="plabel">已刷 ${done} / ${total} 题</div></div>
+    </div>
+    <div class="pstats">
+      <div class="pstat"><b id="stRight">0</b><span>答对题数</span></div>
+      <div class="pstat"><b id="stAcc">—</b><span>正确率</span></div>
+      <div class="pstat"><b>🔥 ${best}</b><span>最高连对</span></div>
+      <div class="pstat"><b>💋 ${S.kisses}</b><span>老公亲亲</span></div>
+    </div>
+    <div class="pstats" style="grid-template-columns:1fr 1fr">
+      <div class="pstat"><b>${S.streak} 连对</b><span>当前连对 · 连对5题收获亲亲</span></div>
+      <div class="pstat"><b>${wrongN} 题</b><span>错题本 · 刷对自动移出</span></div>
+    </div>
+  </div>
+  <div class="pcard" style="animation-delay:90ms"><h3>📚 四科进度 · 按考试顺序</h3>${subjHtml}</div>
+  <div class="pcard" style="animation-delay:180ms"><h3>🏅 成就徽章 ${badges.filter(b=>b[3]).length}/${badges.length}</h3>
+    <div class="badges">${badgeHtml}</div></div>
+  <button class="btn pink pcta" onclick="show('home')">继续刷题去 🌷</button>
+  <p class="note">进度保存在这台手机里，换手机不会同步哦。</p>`;
+  /* ring + drum numbers: subject spring w15/ζ.84 (response .42) */
+  const ring=$("ringFg");
+  springAnim(0,pct,15,.84,x=>{
+    const v=Math.max(0,Math.min(100,x));
+    ring.style.strokeDashoffset=C*(1-v/100);
+    $("pctNum").textContent=Math.round(v);
+  });
+  springAnim(0,right,15,.84,x=>{$("stRight").textContent=Math.max(0,Math.round(x))});
+  if(done)springAnim(0,acc,15,.84,x=>{$("stAcc").textContent=Math.max(0,Math.round(x))+"%"});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    document.querySelectorAll(".pbar i").forEach((el,i)=>{
+      el.style.transitionDelay=(i*90)+"ms";el.style.width=el.dataset.w+"%";});
+  }));
+}
+
 /* ---------- molecule background ---------- */
 (function(){
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
@@ -566,7 +772,7 @@ function renderWrong(){
   })();
 })();
 
-buildSeg();renderHome();
+buildSeg();renderHome();moveTabDrop();
 </script>
 </body>
 </html>
