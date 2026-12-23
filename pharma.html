@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffd9e8">
+<title>药学冲刺 · 期末复习</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+--bg:#fff6f8;--card:rgba(255,255,255,.88);--card2:#fffdfb;
+--text:#5b3548;--muted:#a1738a;--faint:#c29cae;--line:rgba(255,150,185,.35);
+--pink:#ff6fa5;--deep:#f14e8c;--peach:#ffb38a;--lav:#b79ced;--mint:#5ecfa8;--butter:#ffc94d;
+--green:#2fb98a;--red:#f2607e;--r:28px;
+}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+font-size:17px;line-height:1.55;min-height:100dvh}
+body{background:
+radial-gradient(820px 500px at 88% -8%,rgba(255,183,213,.55),transparent 62%),
+radial-gradient(760px 540px at -12% 28%,rgba(216,199,255,.5),transparent 62%),
+radial-gradient(700px 500px at 50% 112%,rgba(255,214,178,.55),transparent 62%),
+linear-gradient(180deg,#fff8fa,#fff1f5 55%,#fdf0ff)}
+#mol{position:fixed;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;
+padding:calc(14px + env(safe-area-inset-top)) 16px calc(104px + env(safe-area-inset-bottom))}
+.watermark{font-size:19px;font-weight:800;letter-spacing:.12em;
+background:linear-gradient(92deg,#f14e8c,#ff8fb8 45%,#b79ced);-webkit-background-clip:text;background-clip:text;color:transparent}
+.watermark::before{content:"♡ ";color:#ff8fb8;-webkit-text-fill-color:#ff8fb8}
+.watermark::after{content:" ♡";color:#ff8fb8;-webkit-text-fill-color:#ff8fb8}
+h1{font-size:36px;line-height:1.15;margin:4px 0 4px;letter-spacing:-.01em;font-weight:900;color:#6d2c4b}
+.sub{color:var(--muted);font-size:15px;margin:0}
+.hero{padding:10px 2px 16px;animation:rise .6s cubic-bezier(.22,1,.36,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.kissbar{display:flex;gap:10px;margin:14px 0 4px}
+.stat{flex:1;background:var(--card);border:1.5px solid var(--line);
+border-radius:24px;padding:12px 14px;box-shadow:0 10px 26px rgba(255,140,180,.18)}
+.stat:first-child{background:linear-gradient(160deg,#ffe3ef,#fff5f8)}
+.stat b{font-size:24px;display:block;line-height:1.2;color:#6d2c4b}
+.stat span{font-size:13px;color:var(--muted)}
+.stat .heart{color:var(--deep)}
+/* segmented capsule (glass 1) */
+.seg{position:sticky;top:calc(8px + env(safe-area-inset-top));z-index:5;display:flex;position:relative;
+background:rgba(255,240,246,.65);border:1.5px solid var(--line);border-radius:999px;padding:4px;margin:14px 0;
+backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);
+box-shadow:0 10px 26px rgba(255,140,180,.22)}
+.seg .thumb{position:absolute;top:4px;bottom:4px;border-radius:999px;
+background:linear-gradient(135deg,#ff8fb8,#f14e8c);box-shadow:0 6px 16px rgba(241,78,140,.4),inset 0 1px 0 rgba(255,255,255,.5);
+transition:left .38s cubic-bezier(.34,1.4,.4,1),width .38s cubic-bezier(.34,1.4,.4,1)}
+.seg button{position:relative;z-index:1;flex:1;min-height:44px;border:0;background:none;color:var(--muted);
+font-size:15px;font-weight:700;border-radius:999px;cursor:pointer;padding:0 2px;white-space:nowrap}
+.seg button.on{color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.subcard{position:relative;overflow:hidden;background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);
+padding:16px;cursor:pointer;text-align:left;color:var(--text);font:inherit;width:100%;
+box-shadow:0 12px 28px rgba(255,140,180,.16);
+transition:transform .18s ease-out;animation:rise .55s cubic-bezier(.22,1,.36,1) both}
+.subcard:nth-child(1){background:linear-gradient(160deg,#ffe9f2,#fffafc)}
+.subcard:nth-child(2){background:linear-gradient(160deg,#e6f8ef,#fffdf8)}
+.subcard:nth-child(3){background:linear-gradient(160deg,#ffe6ec,#fffafc)}
+.subcard:nth-child(4){background:linear-gradient(160deg,#efe8ff,#fffafc)}
+.subcard::after{content:"✦";position:absolute;top:10px;right:14px;color:rgba(241,78,140,.45);font-size:15px}
+.subcard:active{transform:scale(.97)}
+.subcard .ico{display:grid;place-items:center;width:54px;height:54px;font-size:27px;line-height:1;
+background:#fff;border:2px dashed rgba(255,150,185,.55);border-radius:50%;transform:rotate(-6deg);
+box-shadow:0 6px 14px rgba(255,140,180,.22)}
+.subcard h3{margin:10px 0 2px;font-size:19px;color:#6d2c4b}
+.subcard p{margin:0;color:var(--muted);font-size:13px}
+.ring{margin-top:12px;height:9px;border-radius:99px;background:rgba(255,170,200,.28);overflow:hidden}
+.ring i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffb38a,#ff6fa5);
+transition:width .6s cubic-bezier(.22,1,.36,1)}
+.prog{font-size:13px;color:var(--muted);margin-top:6px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);
+padding:18px;box-shadow:0 14px 32px rgba(255,140,180,.16)}
+.btn{display:block;width:100%;min-height:56px;border:0;border-radius:999px;cursor:pointer;font:inherit;font-weight:800;font-size:17px;
+color:#fff;background:linear-gradient(135deg,#ff8fb8,#f14e8c);box-shadow:0 10px 24px rgba(241,78,140,.35),inset 0 1px 0 rgba(255,255,255,.5);
+transition:transform .15s ease-out}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:#fff;box-shadow:0 6px 16px rgba(255,140,180,.14);border:1.5px solid var(--line);color:var(--text)}
+.btn.pink{background:linear-gradient(135deg,#ff5f9e,#ff8a5c);box-shadow:0 10px 24px rgba(255,95,158,.4)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:14px;margin-bottom:10px}
+.pill{display:inline-block;padding:4px 12px;border-radius:999px;background:#ffe3ef;color:#d6336c;
+font-size:13px;font-weight:700;border:1.5px solid rgba(255,150,185,.45)}
+.streak{color:#e8890c;font-weight:800}
+.qtext{font-size:19px;font-weight:650;line-height:1.6;margin:6px 0 16px;white-space:pre-wrap;color:#5b3548}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:var(--text);
+background:#fff;border:2px solid rgba(255,180,205,.5);border-radius:22px;padding:15px 16px;min-height:56px;
+margin-bottom:10px;cursor:pointer;transition:transform .15s ease-out,border-color .15s,background .15s}
+.opt:active{transform:scale(.985)}
+.opt .k{flex:none;width:30px;height:30px;border-radius:50%;background:#ffe3ef;color:#d6336c;
+display:grid;place-items:center;font-weight:800;font-size:15px}
+.opt.right{border-color:var(--mint);background:#e9faf3}
+.opt.right .k{background:var(--green);color:#fff}
+.opt.wrong{border-color:var(--red);background:#fff0f3;animation:shake .35s}
+.opt.wrong .k{background:var(--red);color:#fff}
+.opt:disabled{cursor:default;opacity:1}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.explain{border-radius:22px;padding:14px 16px;margin:4px 0 14px;font-size:16px;animation:rise .35s ease-out both}
+.explain.ok{background:#e9faf3;border:1.5px solid rgba(94,207,168,.55)}
+.explain.no{background:#fff0f3;border:1.5px solid rgba(242,96,126,.45)}
+.explain b{display:block;margin-bottom:4px}
+.batchbar{height:10px;border-radius:99px;background:rgba(255,170,200,.3);overflow:hidden;margin-bottom:14px}
+.batchbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffc94d,#ff6fa5);transition:width .45s cubic-bezier(.22,1,.36,1)}
+/* bottom tab bar (glass 2) */
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);z-index:10;
+bottom:calc(12px + env(safe-area-inset-bottom));width:min(520px,calc(100% - 28px));
+display:flex;background:rgba(255,240,246,.68);border:1.5px solid var(--line);border-radius:999px;padding:5px;
+backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
+box-shadow:0 14px 34px rgba(255,140,180,.3)}
+.tabbar button{flex:1;min-height:50px;border:0;background:none;color:var(--muted);font:inherit;font-size:14px;font-weight:700;
+border-radius:999px;cursor:pointer}
+.tabbar button.on{color:#fff;background:linear-gradient(135deg,#ff8fb8,#f14e8c);box-shadow:0 6px 16px rgba(241,78,140,.35)}
+.tabbar .n{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:99px;
+background:var(--red);color:#fff;font-size:12px;margin-left:4px;vertical-align:2px}
+.view{display:none}.view.on{display:block;animation:rise .4s cubic-bezier(.22,1,.36,1) both}
+.chip{display:inline-block;margin:0 6px 8px 0;padding:6px 12px;border-radius:999px;font-size:14px;
+background:#ffe3ef;border:1.5px solid rgba(255,150,185,.5);color:#c2255c}
+.kpchap{margin-bottom:12px}
+.kpchap h3{margin:0 0 2px;font-size:18px;color:#6d2c4b}
+.stars{color:#ffb020;font-size:14px;letter-spacing:2px}
+.kpchap ul{margin:8px 0 0;padding-left:20px;color:#6b4257}
+.kpchap li{margin:5px 0}
+.note{color:var(--faint);font-size:13px;text-align:center;margin:18px 8px 0;line-height:1.6}
+.empty{text-align:center;color:var(--muted);padding:36px 10px}
+.empty .big{font-size:44px;display:block;margin-bottom:8px}
+/* kiss overlay */
+#kiss{position:fixed;inset:0;z-index:50;display:none;place-items:center;
+background:radial-gradient(600px 420px at 50% 45%,rgba(255,183,213,.75),rgba(255,240,246,.94) 72%)}
+#kiss.on{display:grid}
+.kissbox{text-align:center;padding:24px;animation:kisspop .55s cubic-bezier(.34,1.56,.4,1) both;max-width:88vw}
+@keyframes kisspop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+.kissbox .bigheart{font-size:96px;line-height:1;display:block;animation:beat 1s ease-in-out infinite;
+filter:drop-shadow(0 14px 30px rgba(241,78,140,.45))}
+@keyframes beat{0%,100%{transform:scale(1) rotate(-3deg)}30%{transform:scale(1.15) rotate(3deg)}55%{transform:scale(1.02)}}
+.kissbox h2{font-size:28px;margin:14px 0 6px;color:#6d2c4b}
+.kissbox p{color:#a1738a;margin:0 0 20px;font-size:17px}
+.hearts{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hearts i{position:absolute;bottom:-40px;font-style:normal;animation:floatup linear both}
+@keyframes floatup{to{transform:translateY(-115vh) rotate(40deg);opacity:0}}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+.confetti i{position:absolute;top:-14px;width:9px;height:13px;border-radius:60% 0 60% 0;animation:fall linear both}
+@keyframes fall{to{transform:translateY(110vh) rotate(680deg);opacity:.2}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media (prefers-reduced-transparency:reduce){.seg,.tabbar{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,240,246,.96)}}
+</style>
+</head>
+<body>
+<canvas id="mol"></canvas>
+<div class="wrap">
+  <header class="hero">
+    <div class="watermark">傻小猪猪复习专用</div>
+    <h1>药学冲刺</h1>
+    <p class="sub">无机化学 · 天然药物学 · 人体解剖生理学 · 新生代英语<br>大一期末常考题，每批10题，慢慢刷。</p>
+    <div class="kissbar">
+      <div class="stat"><b><span class="heart">♥</span> <span id="kissCount">0</span></b><span>老公的亲亲</span></div>
+      <div class="stat"><b id="streakNow">0 连对</b><span>连对5题收获亲亲</span></div>
+      <div class="stat"><b id="doneNow">0/240</b><span>已刷题目</span></div>
+    </div>
+  </header>
+
+  <!-- HOME -->
+  <section class="view on" id="v-home">
+    <div class="grid" id="subGrid"></div>
+    <p class="note">题目按教材知识点和大一期末常考范围出的模拟题，不是学校原题。<br>进度自动保存在这台手机里，断网也能刷。</p>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="view" id="v-quiz">
+    <div class="meta"><span class="pill" id="qSubj"></span><span id="qPos"></span><span class="streak" id="qStreak"></span></div>
+    <div class="batchbar"><i id="qBar" style="width:0%"></i></div>
+    <div class="card" id="qCard"></div>
+    <div style="height:12px"></div>
+    <button class="btn ghost" id="quitQuiz">先不刷了，回首页</button>
+  </section>
+
+  <!-- BATCH DONE -->
+  <section class="view" id="v-done">
+    <div class="card" style="text-align:center">
+      <span style="font-size:52px;display:block" id="doneEmoji">🎉</span>
+      <h2 id="doneTitle" style="margin:8px 0 4px"></h2>
+      <p class="sub" id="doneText"></p>
+      <div style="height:16px"></div>
+      <button class="btn" id="nextBatch">再来一批10题</button>
+      <div style="height:10px"></div>
+      <div class="row">
+        <button class="btn ghost" id="doneWrong">刷错题</button>
+        <button class="btn ghost" id="doneHome">回首页</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- KNOWLEDGE -->
+  <section class="view" id="v-kp">
+    <div class="seg" id="kpSeg"><div class="thumb"></div></div>
+    <div class="card" id="wrongKpCard" style="margin-bottom:12px;display:none">
+      <h3 style="margin:0 0 8px">⚠️ 你的错题知识点</h3>
+      <div id="wrongKp"></div>
+      <p class="sub" style="font-size:14px">刷对了就会从这里消失。</p>
+    </div>
+    <div id="kpList"></div>
+  </section>
+
+  <!-- WRONG -->
+  <section class="view" id="v-wrong">
+    <div id="wrongBox"></div>
+  </section>
+</div>
+
+<nav class="tabbar" id="tabbar">
+  <button data-v="home" class="on">🌷 首页</button>
+  <button data-v="kp">📖 知识点</button>
+  <button data-v="wrong">✏️ 错题<span class="n" id="wrongN" style="display:none"></span></button>
+</nav>
+
+<div id="kiss" role="dialog" aria-label="收获亲亲">
+  <div class="hearts" id="hearts"></div>
+  <div class="kissbox">
+    <span class="bigheart">💋</span>
+    <h2>收获来自老公的亲亲</h2>
+    <p id="kissText">连对5题，太厉害了，亲一个奖励。</p>
+    <button class="btn pink" id="kissOk" style="min-width:220px;margin:0 auto">收下亲亲，继续刷</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+const DATA = [{"subject": "无机化学", "knowledge": [{"chapter": "溶液与浓度", "level": 3, "points": ["物质的量浓度 c=n/V，单位 mol/L；n=m/M，配制时 V 为溶液体积而非溶剂体积", "质量分数 w=m(溶质)/m(溶液)×100%，与温度无关；c 与 w 换算 c=1000ρw/M（ρ 单位 g/mL）", "稀释定律 c₁V₁=c₂V₂，稀释前后溶质的物质的量不变", "渗透压 π=cRT（c 为粒子总浓度）；半透膜两侧水由低渗向高渗移动", "血浆等渗：0.9% NaCl（约0.154 mol/L，解离后约308 mOsm/L）与5%葡萄糖（约0.278 mol/L）", "红细胞在高渗溶液中皱缩、低渗溶液中膨胀甚至溶血，等渗溶液中形态正常"]}, {"chapter": "化学反应速率与化学平衡", "level": 3, "points": ["影响速率因素：浓度、温度、催化剂、接触面积；基元反应速率方程 v=k·c(A)ᵃc(B)ᵇ", "升高温度使活化分子百分数增大；催化剂降低活化能、加快正逆反应，不改变 ΔH 与平衡位置", "化学平衡特征：逆、等、动、定、变；平衡时正逆速率相等，各组分浓度不变", "平衡常数 K 只与温度有关（给定反应），与浓度、压强、催化剂无关；Q<K 正向，Q>K 逆向", "勒夏特列原理：改变条件平衡向减弱该改变的方向移动；加压向气体分子数减少方向移动", "N₂+3H₂⇌2NH₃ ΔH<0：加压、低温、增大反应物浓度有利于正向"]}, {"chapter": "酸碱平衡与缓冲溶液", "level": 3, "points": ["pH=-lg[H⁺]，25℃时 pH+pOH=14，K_w=[H⁺][OH⁻]=1.0×10⁻¹⁴；中性判据是[H⁺]=[OH⁻]，pH=7仅在25℃成立", "强酸强碱完全解离直接算[H⁺]/[OH⁻]；一元弱酸近似[H⁺]≈√(K_a·c)（c/K_a>500时）", "共轭酸碱对 K_a·K_b=K_w；K_a 越大酸性越强，pK_a=-lgK_a 越小酸性越强", "缓冲溶液：弱酸+其盐、弱碱+其盐或多元酸的酸式盐+次级盐，如 HAc/NaAc、H₂CO₃/HCO₃⁻", "缓冲公式 pH=pK_a+lg[c(盐)/c(酸)]；c(盐)=c(酸)时 pH=pK_a，缓冲能力最强，有效范围 pK_a±1", "血液主要缓冲对 H₂CO₃/HCO₃⁻，正常血浆 pH 7.35~7.45"]}, {"chapter": "沉淀溶解平衡", "level": 3, "points": ["溶度积 K_sp 只与温度有关；AgCl：K_sp=[Ag⁺][Cl⁻]=1.8×10⁻¹⁰（25℃）", "离子积 Q_c>K_sp 生成沉淀，Q_c=K_sp 饱和平衡，Q_c<K_sp 沉淀溶解", "同离子效应使难溶电解质溶解度减小，如 AgCl 在 NaCl 溶液中溶解度 s≈K_sp/[Cl⁻]", "同类型（如 AB 型）可直接用 K_sp 比较溶解度；不同类型须换算溶解度 s，如 CaF₂ 的 K_sp=4s³", "分步沉淀：离子积先达到 K_sp 者先沉淀；沉淀转化向生成更难溶物方向进行，如 AgCl→AgI", "沉淀溶解方法：生成弱电解质（如 CaCO₃ 溶于酸）、发生氧化还原、生成配合物（如 AgCl 溶于氨水）"]}, {"chapter": "氧化还原与电极电势", "level": 3, "points": ["氧化数规则：单质为0、H通常+1、O通常-2、各元素氧化数代数和等于电荷数；如 KMnO₄ 中 Mn 为+7", "还原剂失电子、氧化数升高、被氧化；氧化剂得电子、氧化数降低、被还原", "原电池：负极氧化、正极还原，电子由负极经外电路流向正极；E_电池=E_正-E_负", "标准电极电势 E°：Zn²⁺/Zn 为-0.76 V，Cu²⁺/Cu 为+0.34 V，铜锌原电池电动势约1.10 V", "E°越大，氧化型氧化能力越强；E°越小，还原型还原能力越强", "判断反应方向：E°大的电对的氧化型可氧化 E°小的电对的还原型，如 Cl₂ 可氧化 Br⁻、I⁻"]}, {"chapter": "原子结构与元素周期律", "level": 3, "points": ["四个量子数：n（主，电子层）、l（角，0~n-1决定轨道形状）、m（磁，-l~+l）、m_s（自旋 ±1/2）", "各亚层轨道数：s 1个、p 3个、d 5个、f 7个，最多容纳电子2、6、10、14个", "排布原则：能量最低、泡利不相容、洪特规则；半充满/全充满较稳定，如 Cr 为[Ar]3d⁵4s¹、Cu 为[Ar]3d¹⁰4s¹", "过渡金属离子先失4s电子：Fe[Ar]3d⁶4s²、Fe²⁺[Ar]3d⁶、Fe³⁺[Ar]3d⁵（半充满较稳定）", "同周期左→右原子半径减小、电负性增大、金属性减弱；同主族上→下半径增大、金属性增强", "电负性最大为 F；第一电离能有例外：N>O、Mg>Al（半充满/全充满稳定）"]}, {"chapter": "化学键与分子结构", "level": 2, "points": ["离子键无方向性无饱和性；共价键有方向性和饱和性，σ键可旋转、π键不可旋转", "杂化与构型：sp 直线形（CO₂）、sp² 平面三角形（BF₃）、sp³ 正四面体（CH₄）", "孤电子对压缩键角：NH₃ 三角锥形（约107°）、H₂O V形（约104.5°），均为 sp³ 杂化", "分子间作用力：范德华力（色散、诱导、取向）与氢键；氢键使 H₂O、NH₃、HF 沸点异常高", "极性判断：键的极性与分子构型共同决定，如 CO₂ 键极性但分子非极性，H₂O 为极性分子", "相似相溶：极性溶质易溶于极性溶剂，非极性溶质易溶于非极性溶剂"]}, {"chapter": "配位化合物", "level": 3, "points": ["配合物组成：中心离子（原子）+配体构成内界，外界为简单离子；如[Cu(NH₃)₄]SO₄ 内界为[Cu(NH₃)₄]²⁺", "配位数=中心离子直接结合的配位原子数；单齿配体数等于配位数，多齿配体则不然", "常见配体：NH₃、H₂O、CN⁻、Cl⁻（单齿），乙二胺 en（双齿），EDTA（六齿，2个N+4个O）", "中心离子氧化数：内界电荷=中心氧化数+配体电荷和，如[Fe(CN)₆]³⁻中 Fe 为+3", "螯合物因形成环状结构稳定性高（螯合效应），EDTA 与多数金属离子形成1∶1稳定配合物", "配位平衡与沉淀、酸碱平衡可相互转化，如 AgCl 溶于氨水生成[Ag(NH₃)₂]⁺"]}, {"chapter": "常见元素及其化合物", "level": 2, "points": ["s区：Na、K 活泼，Na₂O₂ 与 CO₂ 反应放 O₂；Ca²⁺ 遇 CO₃²⁻、C₂O₄²⁻ 生成白色沉淀", "卤素氧化性 F₂>Cl₂>Br₂>I₂；AgCl 白色、AgBr 浅黄色、AgI 黄色，均难溶于稀硝酸", "氧族：H₂O₂ 既有氧化性又有还原性；浓 H₂SO₄ 有吸水性、脱水性和强氧化性", "氮族：浓 HNO₃ 强氧化性，与铜反应放 NO₂；NH₄⁺ 遇强碱加热放 NH₃（检验铵盐）", "两性氢氧化物 Al(OH)₃ 溶于强酸和强碱；Fe³⁺ 遇 SCN⁻ 呈血红色（特征检验）", "CuSO₄·5H₂O 蓝色晶体、受热失水变白；Zn、Al 为两性金属，置换顺序按金属活动性"]}, {"chapter": "胶体与表面现象", "level": 2, "points": ["胶体分散质粒径1~100 nm，介于溶液（<1 nm）与浊液（>100 nm）之间", "丁达尔效应：光束通过胶体形成光亮通路，是区分胶体与溶液的常用方法", "胶粒带电（选择性吸附离子），胶体整体电中性；同种电荷排斥使胶体较稳定", "聚沉方法：加电解质、加带相反电荷胶体、加热；电解质离子价数越高聚沉能力越强", "Fe(OH)₃ 胶体带正电、As₂S₃ 胶体带负电；电泳可判断胶粒电荷符号", "表面现象：吸附、表面张力；表面活性剂降低表面张力，形成胶束后有增溶作用"]}], "questions": [{"type": "choice", "chapter": "溶液与浓度", "kp": "物质的量浓度", "q": "物质的量浓度的定义式是", "options": ["c=m/V", "c=n/V（V为溶液体积）", "c=n/V（V为溶剂体积）", "c=m/M"], "answer": 1, "explain": "c=n/V，V指溶液体积，单位mol/L。"}, {"type": "choice", "chapter": "溶液与浓度", "kp": "物质的量浓度计算", "q": "5.85 g NaCl（M=58.5 g/mol）溶于水配成500 mL溶液，其物质的量浓度为", "options": ["0.10 mol/L", "0.20 mol/L", "0.50 mol/L", "1.0 mol/L"], "answer": 1, "explain": "n=5.85/58.5=0.10 mol，c=0.10/0.500=0.20 mol/L。"}, {"type": "choice", "chapter": "溶液与浓度", "kp": "溶液稀释", "q": "用12 mol/L浓盐酸配制0.12 mol/L盐酸500 mL，需浓盐酸体积为", "options": ["50 mL", "25 mL", "5.0 mL", "0.50 mL"], "answer": 2, "explain": "c₁V₁=c₂V₂，V₁=0.12×500/12=5.0 mL。"}, {"type": "choice", "chapter": "溶液与浓度", "kp": "质量分数", "q": "20 g NaOH溶于180 g水中，所得溶液的质量分数为", "options": ["11%", "10%", "20%", "9.0%"], "answer": 1, "explain": "w=20/(20+180)×100%=10%。"}, {"type": "choice", "chapter": "溶液与浓度", "kp": "等渗溶液", "q": "下列溶液中与血浆等渗、常作静脉输液的是", "options": ["0.09% NaCl溶液", "9% NaCl溶液", "0.9% NaCl溶液", "50%葡萄糖溶液"], "answer": 2, "explain": "0.9% NaCl与5%葡萄糖为等渗溶液；9%为高渗，50%葡萄糖为高渗。"}, {"type": "choice", "chapter": "溶液与浓度", "kp": "渗透压与红细胞", "q": "将红细胞放入高渗溶液中，红细胞会", "options": ["膨胀破裂", "皱缩", "形态不变", "先膨胀后皱缩"], "answer": 1, "explain": "高渗溶液中细胞内水渗出，红细胞皱缩；低渗中膨胀甚至溶血。"}, {"type": "choice", "chapter": "化学反应速率与化学平衡", "kp": "温度与速率", "q": "升高温度使化学反应速率增大的主要原因是", "options": ["活化能降低", "活化分子百分数增大", "反应物浓度增大", "平衡向正向移动"], "answer": 1, "explain": "升温使更多分子能量达到活化能，活化分子百分数增大；催化剂才降低活化能。"}, {"type": "choice", "chapter": "化学反应速率与化学平衡", "kp": "催化剂", "q": "关于催化剂，下列说法正确的是", "options": ["能增大平衡常数", "能改变反应热", "降低活化能且不改变平衡位置", "只加快正反应"], "answer": 2, "explain": "催化剂同等程度加快正逆反应，不改变ΔH、K和平衡位置。"}, {"type": "choice", "chapter": "化学反应速率与化学平衡", "kp": "勒夏特列原理", "q": "N₂+3H₂⇌2NH₃（ΔH<0），下列措施能使平衡正向移动的是", "options": ["升高温度", "增大压强", "减小压强", "加入催化剂"], "answer": 1, "explain": "正向气体分子数减少，加压正向移动；放热反应升温逆向移动，催化剂不移动平衡。"}, {"type": "choice", "chapter": "化学反应速率与化学平衡", "kp": "平衡常数", "q": "对给定反应，化学平衡常数K的大小取决于", "options": ["反应物浓度", "压强", "催化剂", "温度"], "answer": 3, "explain": "K只与温度有关，与浓度、压强、催化剂无关。"}, {"type": "choice", "chapter": "酸碱平衡与缓冲溶液", "kp": "pH计算", "q": "0.010 mol/L HCl溶液的pH为（25℃）", "options": ["1.00", "2.00", "3.00", "12.00"], "answer": 1, "explain": "强酸完全解离，[H⁺]=0.010 mol/L，pH=-lg0.010=2.00。"}, {"type": "choice", "chapter": "酸碱平衡与缓冲溶液", "kp": "弱酸pH计算", "q": "0.10 mol/L醋酸溶液（K_a=1.75×10⁻⁵）的pH约为", "options": ["1.00", "2.88", "4.74", "5.76"], "answer": 1, "explain": "[H⁺]≈√(K_a·c)=√(1.75×10⁻⁶)≈1.32×10⁻³ mol/L，pH≈2.88。"}, {"type": "choice", "chapter": "酸碱平衡与缓冲溶液", "kp": "缓冲溶液组成", "q": "下列可组成缓冲溶液的是", "options": ["HCl与NaCl", "HAc与NaAc", "NaOH与NaCl", "H₂SO₄与Na₂SO₄"], "answer": 1, "explain": "缓冲溶液由弱酸及其盐（或弱碱及其盐）组成，HAc/NaAc为典型缓冲对。"}, {"type": "choice", "chapter": "酸碱平衡与缓冲溶液", "kp": "缓冲公式", "q": "HAc-NaAc缓冲溶液中c(HAc)=c(NaAc)，已知pK_a(HAc)=4.74，其pH为", "options": ["2.37", "4.74", "7.00", "9.26"], "answer": 1, "explain": "pH=pK_a+lg[c(盐)/c(酸)]=4.74+lg1=4.74。"}, {"type": "choice", "chapter": "酸碱平衡与缓冲溶液", "kp": "血液缓冲", "q": "血浆中最主要的缓冲对是", "options": ["H₂PO₄⁻/HPO₄²⁻", "H₂CO₃/HCO₃⁻", "HAc/Ac⁻", "NH₄⁺/NH₃"], "answer": 1, "explain": "细胞外液以H₂CO₃/HCO₃⁻为主要缓冲对，维持血浆pH 7.35~7.45。"}, {"type": "choice", "chapter": "沉淀溶解平衡", "kp": "溶度积与溶解度", "q": "AgCl的K_sp=1.8×10⁻¹⁰（25℃），其在纯水中的溶解度约为", "options": ["1.8×10⁻¹⁰ mol/L", "1.3×10⁻⁵ mol/L", "9.0×10⁻⁶ mol/L", "4.2×10⁻⁴ mol/L"], "answer": 1, "explain": "s=√K_sp=√(1.8×10⁻¹⁰)≈1.3×10⁻⁵ mol/L。"}, {"type": "choice", "chapter": "沉淀溶解平衡", "kp": "沉淀生成条件", "q": "向溶液中加入沉淀剂后，离子积Q_c与K_sp的关系为下列哪项时生成沉淀", "options": ["Q_c<K_sp", "Q_c=K_sp", "Q_c>K_sp", "与K_sp无关"], "answer": 2, "explain": "Q_c>K_sp时溶液过饱和，析出沉淀直至Q_c=K_sp。"}, {"type": "choice", "chapter": "沉淀溶解平衡", "kp": "同离子效应", "q": "AgCl（K_sp=1.8×10⁻¹⁰）在0.10 mol/L NaCl溶液中的溶解度约为", "options": ["1.3×10⁻⁵ mol/L", "1.8×10⁻⁹ mol/L", "1.8×10⁻¹⁰ mol/L", "0.10 mol/L"], "answer": 1, "explain": "同离子效应：s≈K_sp/[Cl⁻]=1.8×10⁻¹⁰/0.10=1.8×10⁻⁹ mol/L，远小于纯水中。"}, {"type": "choice", "chapter": "沉淀溶解平衡", "kp": "溶度积表达式", "q": "CaF₂的溶度积表达式正确的是", "options": ["K_sp=[Ca²⁺][F⁻]", "K_sp=[Ca²⁺][F⁻]²", "K_sp=[Ca²⁺]²[F⁻]", "K_sp=2[Ca²⁺][F⁻]"], "answer": 1, "explain": "CaF₂⇌Ca²⁺+2F⁻，K_sp=[Ca²⁺][F⁻]²；若溶解度为s，则K_sp=4s³。"}, {"type": "choice", "chapter": "氧化还原与电极电势", "kp": "原电池", "q": "铜锌原电池（E°(Zn²⁺/Zn)=-0.76 V，E°(Cu²⁺/Cu)=+0.34 V）中，下列说法正确的是", "options": ["Cu为负极，电动势0.42 V", "Zn为负极发生氧化，电动势约1.10 V", "Zn为正极发生还原", "电子由Cu极经外电路流向Zn极"], "answer": 1, "explain": "Zn电势低为负极被氧化，E=E_正-E_负=0.34-(-0.76)=1.10 V，电子由Zn流向Cu。"}, {"type": "choice", "chapter": "氧化还原与电极电势", "kp": "氧化数", "q": "KMnO₄中Mn的氧化数为", "options": ["+2", "+4", "+6", "+7"], "answer": 3, "explain": "K为+1、O为-2，设Mn为x：1+x+4×(-2)=0，x=+7。"}, {"type": "choice", "chapter": "氧化还原与电极电势", "kp": "电极电势与氧化性", "q": "标准电极电势E°越大，表明该电对的", "options": ["氧化型氧化能力越强", "还原型还原能力越强", "氧化型还原能力越强", "反应速率越快"], "answer": 0, "explain": "E°越大氧化型越易得电子，氧化能力越强；与速率无必然关系。"}, {"type": "choice", "chapter": "氧化还原与电极电势", "kp": "氧化还原方向", "q": "已知E°(Cl₂/Cl⁻)=+1.36 V，E°(Br₂/Br⁻)=+1.07 V，下列反应能自发进行的是", "options": ["Br₂+2Cl⁻→2Br⁻+Cl₂", "Cl₂+2Br⁻→2Cl⁻+Br₂", "Cl⁻氧化Br⁻", "Br⁻氧化Cl₂"], "answer": 1, "explain": "E°大的Cl₂可氧化E°小的电对的还原型Br⁻，生成Br₂。"}, {"type": "choice", "chapter": "氧化还原与电极电势", "kp": "氧化剂还原剂", "q": "在氧化还原反应中，还原剂", "options": ["得电子被还原", "失电子被氧化", "氧化数降低", "一定是金属单质"], "answer": 1, "explain": "还原剂失电子、氧化数升高、自身被氧化。"}, {"type": "choice", "chapter": "原子结构与元素周期律", "kp": "电子排布", "q": "基态Cr原子（原子序数24）的电子排布式为", "options": ["[Ar]3d⁴4s²", "[Ar]3d⁵4s¹", "[Ar]3d⁶", "[Ar]4s²4p⁴"], "answer": 1, "explain": "半充满稳定，Cr为[Ar]3d⁵4s¹而非3d⁴4s²。"}, {"type": "choice", "chapter": "原子结构与元素周期律", "kp": "离子电子排布", "q": "Fe²⁺（Fe原子序数26）的电子排布式为", "options": ["[Ar]3d⁴4s²", "[Ar]3d⁶", "[Ar]3d⁵4s¹", "[Ar]3d⁶4s²"], "answer": 1, "explain": "Fe为[Ar]3d⁶4s²，失电子先失4s，Fe²⁺为[Ar]3d⁶。"}, {"type": "choice", "chapter": "原子结构与元素周期律", "kp": "量子数", "q": "主量子数n=3时，角量子数l的取值可以是", "options": ["0、1、2、3", "1、2、3", "0、1、2", "只能为2"], "answer": 2, "explain": "l取0到n-1，即0、1、2，分别对应3s、3p、3d。"}, {"type": "choice", "chapter": "原子结构与元素周期律", "kp": "周期律", "q": "同周期元素Na、Mg、Al、Si的原子半径变化趋势是", "options": ["依次增大", "依次减小", "先增大后减小", "基本不变"], "answer": 1, "explain": "同周期左到右核电荷增大、电子层数不变，原子半径依次减小。"}, {"type": "choice", "chapter": "原子结构与元素周期律", "kp": "电负性", "q": "下列元素中电负性最大的是", "options": ["O", "Cl", "F", "N"], "answer": 2, "explain": "F电负性最大（约3.98），非金属性最强。"}, {"type": "choice", "chapter": "化学键与分子结构", "kp": "杂化与构型", "q": "CH₄分子中C的杂化方式与分子构型为", "options": ["sp²，平面三角形", "sp³，正四面体形", "sp，直线形", "sp³，三角锥形"], "answer": 1, "explain": "C sp³杂化，4个C-H键指向正四面体顶点，键角约109.5°。"}, {"type": "choice", "chapter": "化学键与分子结构", "kp": "杂化与构型", "q": "CO₂分子中C的杂化方式与分子构型为", "options": ["sp³，V形", "sp²，平面三角形", "sp，直线形", "sp³，正四面体形"], "answer": 2, "explain": "C sp杂化，O=C=O为直线形，分子非极性。"}, {"type": "choice", "chapter": "化学键与分子结构", "kp": "分子构型", "q": "NH₃分子的空间构型是", "options": ["平面三角形", "正四面体形", "三角锥形", "V形"], "answer": 2, "explain": "N sp³杂化含一对孤电子对，分子呈三角锥形，键角约107°。"}, {"type": "choice", "chapter": "化学键与分子结构", "kp": "氢键", "q": "H₂O沸点比同族H₂S异常高，主要原因是", "options": ["范德华力大", "分子间氢键", "共价键强", "相对分子质量大"], "answer": 1, "explain": "水分子间氢键需额外能量破坏，故沸点异常高。"}, {"type": "choice", "chapter": "配位化合物", "kp": "配位数", "q": "配合物[Cu(NH₃)₄]SO₄中，中心离子及配位数为", "options": ["Cu⁺，4", "Cu²⁺，4", "Cu²⁺，6", "SO₄²⁻，4"], "answer": 1, "explain": "内界[Cu(NH₃)₄]²⁺，NH₃为单齿配体，配位数4，Cu为+2。"}, {"type": "choice", "chapter": "配位化合物", "kp": "多齿配体", "q": "EDTA作为配体时，其齿数为", "options": ["二齿", "四齿", "六齿", "八齿"], "answer": 2, "explain": "EDTA含2个N和4个O共6个配位原子，为六齿配体。"}, {"type": "choice", "chapter": "配位化合物", "kp": "中心离子氧化数", "q": "[Fe(CN)₆]³⁻中Fe的氧化数为", "options": ["+2", "+3", "+6", "0"], "answer": 1, "explain": "CN⁻共-6，设Fe为x：x-6=-3，x=+3。"}, {"type": "choice", "chapter": "常见元素及其化合物", "kp": "铁离子检验", "q": "检验Fe³⁺常用的特征反应是加入KSCN溶液后呈", "options": ["蓝色", "血红色", "白色沉淀", "紫色"], "answer": 1, "explain": "Fe³⁺+SCN⁻生成血红色[Fe(SCN)]²⁺等配合物，为特征检验。"}, {"type": "choice", "chapter": "常见元素及其化合物", "kp": "卤化银", "q": "下列卤化银沉淀颜色对应正确的是", "options": ["AgCl黄色", "AgBr白色", "AgI黄色", "AgI白色"], "answer": 2, "explain": "AgCl白色、AgBr浅黄色、AgI黄色，均难溶于稀硝酸。"}, {"type": "choice", "chapter": "常见元素及其化合物", "kp": "两性氢氧化物", "q": "Al(OH)₃的性质是", "options": ["只溶于强酸", "只溶于强碱", "既溶于强酸又溶于强碱", "难溶于酸碱"], "answer": 2, "explain": "Al(OH)₃为两性氢氧化物，与强酸、强碱均反应溶解。"}, {"type": "choice", "chapter": "常见元素及其化合物", "kp": "过氧化钠", "q": "Na₂O₂与CO₂反应的产物是", "options": ["Na₂CO₃和O₂", "NaHCO₃和O₂", "Na₂CO₃和H₂", "NaOH和CO"], "answer": 0, "explain": "2Na₂O₂+2CO₂=2Na₂CO₃+O₂，常用于供氧。"}, {"type": "choice", "chapter": "胶体与表面现象", "kp": "胶体性质", "q": "区分胶体与溶液最简便的方法是观察", "options": ["颜色", "丁达尔效应", "沉淀", "气味"], "answer": 1, "explain": "光束通过胶体形成光亮通路（丁达尔效应），溶液无此现象。"}, {"type": "choice", "chapter": "胶体与表面现象", "kp": "胶体聚沉", "q": "使带负电的胶体聚沉，下列电解质中聚沉能力最强的是（相同浓度）", "options": ["NaCl", "CaCl₂", "AlCl₃", "KCl"], "answer": 2, "explain": "反离子价数越高聚沉能力越强，Al³⁺>Ca²⁺>Na⁺。"}, {"type": "judge", "chapter": "溶液与浓度", "kp": "浓度与温度", "q": "温度变化时，溶液的质量分数不变，而物质的量浓度可能因体积变化而改变。", "answer": true, "explain": "质量分数只与质量有关；c=n/V，温度改变体积，c随之改变。"}, {"type": "judge", "chapter": "化学反应速率与化学平衡", "kp": "催化剂与平衡", "q": "加入催化剂可以增大化学平衡常数，使平衡向正向移动。", "answer": false, "explain": "催化剂只加快达到平衡，不改变K和平衡位置。"}, {"type": "judge", "chapter": "酸碱平衡与缓冲溶液", "kp": "pH与中性", "q": "任何温度下，pH=7的溶液都呈中性。", "answer": false, "explain": "中性判据是[H⁺]=[OH⁻]；pH=7仅在25℃（K_w=10⁻¹⁴）时为中性。"}, {"type": "judge", "chapter": "沉淀溶解平衡", "kp": "K_sp与溶解度", "q": "难溶电解质的K_sp越大，其溶解度一定越大。", "answer": false, "explain": "仅同类型难溶物可直接比较；不同类型须换算溶解度s再比较。"}, {"type": "judge", "chapter": "氧化还原与电极电势", "kp": "原电池电极", "q": "原电池的正极发生氧化反应，负极发生还原反应。", "answer": false, "explain": "负极氧化、正极还原，电子由负极经外电路流向正极。"}, {"type": "judge", "chapter": "原子结构与元素周期律", "kp": "轨道容量", "q": "一个3d亚层最多可容纳10个电子。", "answer": true, "explain": "d亚层有5个轨道，每轨道最多2个电子，共10个。"}, {"type": "judge", "chapter": "化学键与分子结构", "kp": "共价键", "q": "共价键具有方向性和饱和性。", "answer": true, "explain": "共价键的形成受轨道方向与未成对电子数限制，故有方向性和饱和性。"}, {"type": "judge", "chapter": "配位化合物", "kp": "配位数", "q": "配合物的配位数一定等于配体的个数。", "answer": false, "explain": "配位数等于配位原子数；多齿配体如EDTA一个配体提供6个配位原子。"}, {"type": "judge", "chapter": "常见元素及其化合物", "kp": "卤素氧化性", "q": "卤素单质的氧化性顺序为F₂>Cl₂>Br₂>I₂。", "answer": true, "explain": "同主族上到下非金属性减弱，单质氧化性依次减弱。"}, {"type": "judge", "chapter": "胶体与表面现象", "kp": "胶体电荷", "q": "胶体中胶粒带电，但胶体整体呈电中性。", "answer": true, "explain": "胶粒选择性吸附离子带电，扩散层反离子使整体电中性。"}, {"type": "short", "chapter": "溶液与浓度", "kp": "渗透与等渗", "q": "为什么静脉输液常用0.9% NaCl溶液或5%葡萄糖溶液，而不能用蒸馏水？", "answer": "0.9% NaCl与5%葡萄糖与血浆等渗；红细胞内外渗透压相等、形态正常；蒸馏水为低渗，水进入红细胞使其膨胀甚至溶血", "explain": "要点：等渗概念、红细胞在低渗中溶血、高渗中皱缩，各1分。"}, {"type": "short", "chapter": "酸碱平衡与缓冲溶液", "kp": "缓冲原理", "q": "以HAc-NaAc缓冲溶液为例，说明加入少量强酸或强碱时pH为何基本不变。", "answer": "加入少量强酸，Ac⁻与H⁺结合生成弱酸HAc；加入少量强碱，HAc与OH⁻中和生成Ac⁻和水；[H⁺]变化很小，pH基本不变", "explain": "要点：抗酸成分Ac⁻、抗碱成分HAc、共轭对相互转化，各1分。"}, {"type": "short", "chapter": "沉淀溶解平衡", "kp": "沉淀转化", "q": "向AgCl白色沉淀中加入KI溶液，沉淀为何变为黄色？写出相关反应。", "answer": "AgCl+KI→AgI↓（黄色）+KCl；AgI的K_sp远小于AgCl，沉淀向更难溶方向转化；溶液中I⁻使Q_c([AgI])>K_sp(AgI)而析出AgI", "explain": "要点：反应式、颜色变化、K_sp大小比较/转化方向，各1分。"}, {"type": "short", "chapter": "氧化还原与电极电势", "kp": "原电池", "q": "写出铜锌原电池的负极、正极电极反应和总反应，并计算其标准电动势（E°(Zn²⁺/Zn)=-0.76 V，E°(Cu²⁺/Cu)=+0.34 V）。", "answer": "负极：Zn-2e⁻→Zn²⁺（氧化）；正极：Cu²⁺+2e⁻→Cu（还原）；总反应Zn+Cu²⁺→Zn²⁺+Cu；E°=0.34-(-0.76)=1.10 V", "explain": "要点：两电极反应、总反应、电动势计算，各1分。"}, {"type": "short", "chapter": "原子结构与元素周期律", "kp": "电子排布", "q": "写出Fe、Fe²⁺、Fe³⁺的电子排布式，并解释Fe³⁺比Fe²⁺更稳定的原因。", "answer": "Fe：[Ar]3d⁶4s²；Fe²⁺：[Ar]3d⁶；Fe³⁺：[Ar]3d⁵；Fe³⁺的3d为半充满状态，能量较低、较稳定；失电子先失4s电子", "explain": "要点：三个排布式、半充满稳定、先失4s，各1分。"}, {"type": "short", "chapter": "化学键与分子结构", "kp": "杂化与构型", "q": "判断CO₂、BF₃、CH₄、NH₃中中心原子的杂化方式和分子构型。", "answer": "CO₂：sp杂化、直线形；BF₃：sp²杂化、平面三角形；CH₄：sp³杂化、正四面体形；NH₃：sp³杂化（含孤电子对）、三角锥形", "explain": "每种物质杂化与构型各0.5分，NH₃须指出孤电子对影响。"}, {"type": "short", "chapter": "配位化合物", "kp": "配合物组成", "q": "指出[Cu(NH₃)₄]SO₄的名称、中心离子、配体、配位数，并说明螯合物为何较稳定。", "answer": "名称：硫酸四氨合铜（Ⅱ）；中心离子Cu²⁺；配体NH₃；配位数4；螯合物形成环状结构，螯合效应使其稳定性显著高于单齿配体配合物", "explain": "要点：名称、中心/配体/配位数、螯合效应，各1分。"}, {"type": "short", "chapter": "胶体与表面现象", "kp": "胶体聚沉", "q": "列举使胶体聚沉的三种方法，并说明电解质离子价数对聚沉能力的影响。", "answer": "方法：加入电解质、加入带相反电荷的胶体、加热；反离子价数越高，中和胶粒电荷能力越强，聚沉能力越强，如Al³⁺>Ca²⁺>Na⁺（对负溶胶）", "explain": "要点：三种方法、价数规律、举例，各1分。"}]}, {"subject": "天然药物学", "knowledge": [{"chapter": "天然药物学概述与分类", "level": 2, "points": ["天然药物指来源于植物、动物、矿物，未经加工或仅经简单加工的药用物质；中药、民族药、民间药多属其范畴", "按来源分植物药、动物药、矿物药，植物药占绝大多数；按药用部位分根及根茎、茎木、皮、叶、花、果实种子、全草等", "道地药材指在特定产地、品质优良且疗效可靠的药材，如宁夏枸杞子、吉林人参、云南三七、甘肃当归", "天然药物学（生药学）研究来源、鉴定、有效成分、品质评价与资源利用", "同名异物、异名同物是鉴定重点，须以来源鉴定确定基原"]}, {"chapter": "采收加工与贮藏", "level": 2, "points": ["采收原则：兼顾有效成分含量最高与产量，根及根茎多秋末冬初或春初，皮类多春末夏初，叶多生长旺盛期，花多花蕾或初开，果实多成熟时，全草多茎叶茂盛或花前期", "加工目的：除杂、干燥防霉、便于贮藏运输、降低毒性、改变药性；方法有阴干、晒干、烘干、蒸煮烫、发汗等", "发汗指堆置发热使内部水分外渗，如厚朴、杜仲、玄参；蒸煮烫可杀酶保苷或减毒", "贮藏变质：虫蛀、霉变、泛油、变色、气味散失；应干燥、阴凉、通风，含挥发油者密闭，含糖淀粉者防虫防霉", "炮制与加工不同：加工为产地初加工，炮制为入药前再处理"]}, {"chapter": "天然药物鉴定", "level": 3, "points": ["四大鉴定：来源（基原）鉴定、性状鉴定、显微鉴定、理化鉴定，必要时生物鉴定", "性状鉴定看形状、大小、色泽、表面、质地、断面、气、味，如黄连过桥杆、大黄星点、三七铜皮铁骨", "显微鉴定看组织构造、细胞及后含物（淀粉粒、草酸钙结晶、石细胞等），适用于粉末及破碎药材", "理化鉴定含化学反应、荧光、色谱（薄层/高效液相）、光谱及含量测定，用于真伪与品质评价", "鉴定须核对药用部位与科属，性状不符或成分标志缺失提示伪品或劣品"]}, {"chapter": "有效成分基础", "level": 3, "points": ["生物碱：含氮碱性有机物，如黄连小檗碱、麻黄麻黄碱，多具显著生理活性", "苷类：糖与苷元结合，如人参皂苷、三七皂苷、黄芩苷；易被酶水解，加工常杀酶保苷", "黄酮类：基本骨架C6-C3-C6，如芦丁、槲皮素、黄芩苷，常抗氧化、抗炎", "挥发油：可随水蒸气蒸馏的油状物，如薄荷脑、当归挥发油，气味芳香、易挥散", "鞣质：多酚类、味涩、收敛，能与蛋白质结合沉淀、与铁盐显色，五倍子富含没食子酸鞣质", "蒽醌类见大黄（大黄素等，泻下）；有机酸见绿原酸（金银花）、阿魏酸（当归）；萜类见薄荷脑、穿心莲内酯"]}, {"chapter": "根及根茎类药材", "level": 3, "points": ["人参：五加科，根及根茎，含人参皂苷，大补元气、复脉固脱、补脾益肺、生津养血、安神益智", "甘草：豆科，根及根茎，含甘草酸（甘草甜素）、甘草苷，补脾益气、清热解毒、祛痰止咳、缓急止痛、调和诸药", "黄连：毛茛科，根茎，含小檗碱，清热燥湿、泻火解毒；味连多簇状、过桥杆", "大黄：蓼科，根及根茎，含蒽醌类（大黄素等），泻下攻积、清热泻火、凉血解毒、逐瘀通经；断面星点", "当归：伞形科，根，含阿魏酸、藁本内酯等挥发油，补血活血、调经止痛、润肠通便；分归头、归身、归尾", "三七：五加科，根及根茎，含三七皂苷，散瘀止血、消肿定痛；铜皮铁骨、狮子头"]}, {"chapter": "茎木与皮类药材", "level": 2, "points": ["杜仲：杜仲科，树皮，断面有银白色橡胶丝，补肝肾、强筋骨、安胎", "厚朴：木兰科，干皮、根皮及枝皮，含厚朴酚、和厚朴酚，燥湿消痰、下气除满", "黄柏：芸香科黄皮树树皮，含小檗碱，清热燥湿、泻火解毒、除骨蒸；断面鲜黄色", "皮类多春末夏初剥取，此时形成层活动、易剥离且成分较佳", "麻黄虽为草质茎归全草/茎类，含麻黄碱"]}, {"chapter": "叶、花、果实及种子类药材", "level": 3, "points": ["薄荷：唇形科，地上部分（叶为要），含薄荷脑等挥发油，疏散风热、清利头目、利咽透疹、疏肝行气", "金银花：忍冬科，花蕾或初开的花，含绿原酸、木犀草苷，清热解毒、疏散风热", "枸杞子：茄科，成熟果实，含枸杞多糖，滋补肝肾、益精明目；宁夏为道地", "五味子：木兰科，成熟果实，含木脂素（五味子醇甲），收敛固涩、益气生津、补肾宁心，具酸甘等五味", "花类多花蕾期采，果实类多成熟采，种子类多果实成熟采"]}, {"chapter": "全草类药材", "level": 2, "points": ["麻黄：麻黄科，草质茎，含麻黄碱、伪麻黄碱，发汗散寒、宣肺平喘、利水消肿", "穿心莲：爵床科，地上部分，含穿心莲内酯等二萜内酯，清热解毒、凉血、消肿，味极苦", "全草类多在茎叶茂盛或花前期采收，干燥后防霉防虫", "全草入药常连根或地上部分，须看药典规定部位，不可混入非药用部分"]}, {"chapter": "动物与矿物类药材", "level": 3, "points": ["麝香：鹿科林麝等成熟雄体香囊干燥分泌物，含麝香酮，开窍醒神、活血通经、消肿止痛", "牛黄：牛科动物牛的干燥胆结石，含胆红素、胆酸，清心豁痰、开窍凉肝、息风解毒", "石膏：硫酸盐类矿物，主要为含水硫酸钙（CaSO4·2H2O），清热泻火、除烦止渴", "朱砂：硫化物类矿物，主要为硫化汞（HgS），镇心安神、清心解毒；含汞，不宜久服多服、忌火煅、孕妇忌用", "矿物药鉴定重成分与晶形，动物药重来源与标志成分，毒性矿物须严格控量"]}], "questions": [{"type": "choice", "chapter": "天然药物学概述与分类", "kp": "天然药物概念", "q": "天然药物是指", "options": ["化学合成药物", "来源于植物、动物、矿物，未经加工或仅经简单加工的药用物质", "仅指中草药饮片", "仅指植物提取物"], "answer": 1, "explain": "天然药物来源为植物、动物、矿物，未经或简单加工。"}, {"type": "choice", "chapter": "天然药物学概述与分类", "kp": "分类", "q": "下列哪项不属于按来源分类", "options": ["植物药", "动物药", "矿物药", "根类药"], "answer": 3, "explain": "根类是按药用部位分类。"}, {"type": "choice", "chapter": "天然药物学概述与分类", "kp": "道地药材", "q": "宁夏道地药材是", "options": ["枸杞子", "人参", "三七", "黄连"], "answer": 0, "explain": "宁夏枸杞子为道地药材；人参吉林、三七云南。"}, {"type": "choice", "chapter": "天然药物学概述与分类", "kp": "道地药材", "q": "云南道地药材三七的药用部位是", "options": ["叶", "根及根茎", "果实", "树皮"], "answer": 1, "explain": "三七为五加科根及根茎。"}, {"type": "choice", "chapter": "采收加工与贮藏", "kp": "采收时节", "q": "根及根茎类药材一般适宜采收期是", "options": ["花盛开时", "秋末冬初或春初", "果实成熟时", "春末夏初剥皮时"], "answer": 1, "explain": "此时地上部分枯萎、营养贮于地下，成分产量较佳。"}, {"type": "choice", "chapter": "采收加工与贮藏", "kp": "采收时节", "q": "皮类药材多在何时采收", "options": ["冬季", "春末夏初", "花蕾期", "果实成熟后"], "answer": 1, "explain": "春末夏初形成层活动，皮易剥离。"}, {"type": "choice", "chapter": "采收加工与贮藏", "kp": "加工发汗", "q": "下列加工中属于“发汗”的是", "options": ["厚朴堆置发热", "薄荷阴干", "枸杞子晒干", "石膏煅制"], "answer": 0, "explain": "厚朴、杜仲、玄参常发汗。"}, {"type": "choice", "chapter": "采收加工与贮藏", "kp": "贮藏", "q": "含挥发油药材贮藏应特别注意", "options": ["曝晒", "密闭、阴凉防气味散失", "潮湿存放", "与朱砂混放"], "answer": 1, "explain": "挥发油易挥散，需密闭阴凉。"}, {"type": "choice", "chapter": "采收加工与贮藏", "kp": "贮藏变质", "q": "药材贮藏常见变质不包括", "options": ["虫蛀", "霉变", "泛油", "开花"], "answer": 3, "explain": "虫蛀霉变泛油变色为常见变质。"}, {"type": "choice", "chapter": "天然药物鉴定", "kp": "鉴定方法", "q": "确定药材基原（科属种与药用部位）的鉴定是", "options": ["性状鉴定", "来源鉴定", "显微鉴定", "理化鉴定"], "answer": 1, "explain": "来源鉴定即基原鉴定。"}, {"type": "choice", "chapter": "天然药物鉴定", "kp": "性状鉴定", "q": "大黄断面“星点”属于哪种鉴定特征", "options": ["显微", "性状", "理化", "来源"], "answer": 1, "explain": "星点为异常维管束，肉眼断面特征属性状。"}, {"type": "choice", "chapter": "天然药物鉴定", "kp": "显微鉴定", "q": "粉末药材鉴别淀粉粒、草酸钙结晶主要用", "options": ["性状鉴定", "显微鉴定", "来源鉴定", "气味鉴定"], "answer": 1, "explain": "细胞后含物需显微观察。"}, {"type": "choice", "chapter": "天然药物鉴定", "kp": "理化鉴定", "q": "用薄层色谱检出小檗碱属于", "options": ["来源鉴定", "性状鉴定", "理化鉴定", "显微鉴定"], "answer": 2, "explain": "色谱属理化鉴定。"}, {"type": "choice", "chapter": "有效成分基础", "kp": "生物碱", "q": "黄连主要有效成分小檗碱属于", "options": ["黄酮类", "生物碱类", "挥发油", "鞣质"], "answer": 1, "explain": "小檗碱为异喹啉类生物碱。"}, {"type": "choice", "chapter": "有效成分基础", "kp": "苷类", "q": "人参主要有效成分是", "options": ["人参皂苷", "麻黄碱", "绿原酸", "厚朴酚"], "answer": 0, "explain": "人参含三萜皂苷类人参皂苷。"}, {"type": "choice", "chapter": "有效成分基础", "kp": "黄酮类", "q": "黄酮类基本骨架是", "options": ["C6-C3-C6", "C6-C1", "甾体母核", "异戊二烯"], "answer": 0, "explain": "黄酮为C6-C3-C6结构。"}, {"type": "choice", "chapter": "有效成分基础", "kp": "挥发油", "q": "薄荷主要成分薄荷脑属于", "options": ["生物碱", "挥发油（单萜醇）", "鞣质", "蒽醌"], "answer": 1, "explain": "薄荷脑为挥发油中单萜醇。"}, {"type": "choice", "chapter": "有效成分基础", "kp": "鞣质", "q": "鞣质的典型性质是", "options": ["味甜、发汗", "味涩、收敛、与铁盐显色、沉淀蛋白质", "随水蒸气蒸馏", "强碱性"], "answer": 1, "explain": "鞣质多酚类，收敛涩味。"}, {"type": "choice", "chapter": "有效成分基础", "kp": "蒽醌类", "q": "大黄泻下作用主要相关成分是", "options": ["蒽醌类", "黄酮类", "生物碱", "多糖"], "answer": 0, "explain": "大黄含蒽醌类如大黄素、番泻苷等。"}, {"type": "choice", "chapter": "有效成分基础", "kp": "有机酸", "q": "金银花标志性成分绿原酸属于", "options": ["有机酸类", "生物碱类", "挥发油", "皂苷"], "answer": 0, "explain": "绿原酸为有机酸类。"}, {"type": "choice", "chapter": "根及根茎类药材", "kp": "人参", "q": "人参的科属与功效是", "options": ["五加科，大补元气", "豆科，调和诸药", "毛茛科，泻火解毒", "伞形科，补血活血"], "answer": 0, "explain": "人参五加科，大补元气。"}, {"type": "choice", "chapter": "根及根茎类药材", "kp": "甘草", "q": "甘草主要成分与功效对应正确的是", "options": ["小檗碱—泻火", "甘草酸—补脾益气、调和诸药", "麻黄碱—平喘", "麝香酮—开窍"], "answer": 1, "explain": "甘草含甘草酸、甘草苷。"}, {"type": "choice", "chapter": "根及根茎类药材", "kp": "黄连", "q": "黄连的药用部位和科是", "options": ["毛茛科根茎", "豆科根", "蓼科根茎", "芸香科树皮"], "answer": 0, "explain": "黄连毛茛科根茎。"}, {"type": "choice", "chapter": "根及根茎类药材", "kp": "黄连性状", "q": "味连的性状特征“过桥杆”指", "options": ["须根", "节间表面平滑的茎段", "断面星点", "橡胶丝"], "answer": 1, "explain": "过桥杆为黄连节间平滑段。"}, {"type": "choice", "chapter": "根及根茎类药材", "kp": "大黄", "q": "大黄的科与功效是", "options": ["蓼科，泻下攻积", "五加科，止血", "唇形科，疏散风热", "木兰科，下气除满"], "answer": 0, "explain": "大黄蓼科，泻下攻积。"}, {"type": "choice", "chapter": "根及根茎类药材", "kp": "当归", "q": "当归的科与标志成分是", "options": ["伞形科，阿魏酸", "茄科，枸杞多糖", "忍冬科，绿原酸", "爵床科，穿心莲内酯"], "answer": 0, "explain": "当归伞形科，含阿魏酸、藁本内酯。"}, {"type": "choice", "chapter": "根及根茎类药材", "kp": "三七", "q": "三七性状鉴别术语是", "options": ["星点", "铜皮铁骨、狮子头", "过桥杆", "橡胶丝"], "answer": 1, "explain": "三七表面铜色、质坚、顶端瘤状。"}, {"type": "choice", "chapter": "根及根茎类药材", "kp": "三七功效", "q": "三七主要功效是", "options": ["散瘀止血、消肿定痛", "发汗平喘", "清热解毒疏散风热", "补肝肾安胎"], "answer": 0, "explain": "三七活血止血双向。"}, {"type": "choice", "chapter": "茎木与皮类药材", "kp": "杜仲", "q": "杜仲断面特征是", "options": ["星点", "银白色橡胶丝", "鲜黄色", "朱红色"], "answer": 1, "explain": "杜仲含橡胶，断面拉丝。"}, {"type": "choice", "chapter": "茎木与皮类药材", "kp": "杜仲功效", "q": "杜仲主要功效是", "options": ["补肝肾、强筋骨、安胎", "泻下攻积", "开窍醒神", "清热泻火除烦"], "answer": 0, "explain": "杜仲补肝肾强筋骨。"}, {"type": "choice", "chapter": "茎木与皮类药材", "kp": "厚朴", "q": "厚朴主要成分与功效是", "options": ["厚朴酚—燥湿消痰、下气除满", "小檗碱—泻火解毒", "绿原酸—清热解毒", "麻黄碱—平喘"], "answer": 0, "explain": "厚朴含厚朴酚、和厚朴酚。"}, {"type": "choice", "chapter": "茎木与皮类药材", "kp": "黄柏", "q": "黄柏的来源与成分是", "options": ["芸香科黄皮树树皮，含小檗碱", "木兰科树皮，含厚朴酚", "杜仲科树皮，含橡胶", "毛茛科根茎，含小檗碱"], "answer": 0, "explain": "黄柏芸香科树皮含小檗碱。"}, {"type": "choice", "chapter": "叶、花、果实及种子类药材", "kp": "薄荷", "q": "薄荷的科与功效是", "options": ["唇形科，疏散风热、清利头目", "忍冬科，清热解毒", "茄科，益精明目", "麻黄科，宣肺平喘"], "answer": 0, "explain": "薄荷唇形科地上部分。"}, {"type": "choice", "chapter": "叶、花、果实及种子类药材", "kp": "金银花", "q": "金银花药用部位是", "options": ["成熟果实", "花蕾或初开的花", "根茎", "树皮"], "answer": 1, "explain": "金银花为忍冬花蕾/初开花。"}, {"type": "choice", "chapter": "叶、花、果实及种子类药材", "kp": "枸杞子", "q": "枸杞子的科与功效是", "options": ["茄科，滋补肝肾、益精明目", "木兰科，收敛固涩", "五加科，大补元气", "豆科，调和诸药"], "answer": 0, "explain": "枸杞子茄科成熟果实。"}, {"type": "choice", "chapter": "叶、花、果实及种子类药材", "kp": "五味子", "q": "五味子主要成分类型是", "options": ["木脂素", "生物碱", "蒽醌", "鞣质"], "answer": 0, "explain": "含五味子醇甲等木脂素。"}, {"type": "choice", "chapter": "全草类药材", "kp": "麻黄", "q": "麻黄主要成分与功效是", "options": ["麻黄碱—发汗散寒、宣肺平喘", "穿心莲内酯—清热解毒", "薄荷脑—疏散风热", "小檗碱—泻火"], "answer": 0, "explain": "麻黄含麻黄碱。"}, {"type": "choice", "chapter": "全草类药材", "kp": "穿心莲", "q": "穿心莲的科与成分是", "options": ["爵床科，穿心莲内酯", "唇形科，薄荷脑", "忍冬科，绿原酸", "毛茛科，小檗碱"], "answer": 0, "explain": "穿心莲爵床科地上部分。"}, {"type": "choice", "chapter": "动物与矿物类药材", "kp": "麝香", "q": "麝香的来源是", "options": ["牛胆结石", "林麝等成熟雄体香囊干燥分泌物", "硫酸钙矿物", "硫化汞矿物"], "answer": 1, "explain": "麝香含麝香酮，开窍醒神。"}, {"type": "choice", "chapter": "动物与矿物类药材", "kp": "牛黄", "q": "牛黄的来源与成分是", "options": ["牛的干燥胆结石，含胆红素、胆酸", "雄麝香囊分泌物，含麝香酮", "树皮，含小檗碱", "果实，含多糖"], "answer": 0, "explain": "牛黄清心豁痰开窍。"}, {"type": "choice", "chapter": "动物与矿物类药材", "kp": "石膏", "q": "石膏主要化学成分是", "options": ["硫化汞", "含水硫酸钙", "碳酸钙", "氧化锌"], "answer": 1, "explain": "石膏CaSO4·2H2O，清热泻火。"}, {"type": "choice", "chapter": "动物与矿物类药材", "kp": "朱砂", "q": "朱砂使用注意正确的是", "options": ["可长期大量服", "含汞，不宜久服多服、忌火煅", "可火煅增强安神", "孕妇宜用"], "answer": 1, "explain": "朱砂HgS含汞，控量忌火煅。"}, {"type": "judge", "chapter": "天然药物学概述与分类", "kp": "概念", "q": "天然药物仅指植物药。", "answer": false, "explain": "还包括动物药、矿物药。"}, {"type": "judge", "chapter": "采收加工与贮藏", "kp": "采收", "q": "花类药材一般在花蕾期或初开时采收较好。", "answer": true, "explain": "如金银花花蕾/初开，成分佳。"}, {"type": "judge", "chapter": "采收加工与贮藏", "kp": "加工", "q": "蒸煮烫可杀酶保苷、降低毒性。", "answer": true, "explain": "杀酶防苷水解。"}, {"type": "judge", "chapter": "天然药物鉴定", "kp": "鉴定", "q": "性状鉴定只看颜色，不看断面气味。", "answer": false, "explain": "还看形状、断面、质地、气味等。"}, {"type": "judge", "chapter": "有效成分基础", "kp": "苷类", "q": "苷类易被酶水解，含苷药材加工常需杀酶保苷。", "answer": true, "explain": "酶可水解苷键。"}, {"type": "judge", "chapter": "根及根茎类药材", "kp": "甘草", "q": "甘草有调和诸药作用，常作使药。", "answer": true, "explain": "甘草补脾益气调和诸药。"}, {"type": "judge", "chapter": "茎木与皮类药材", "kp": "厚朴", "q": "厚朴为木兰科，药用部位为干皮、根皮及枝皮。", "answer": true, "explain": "厚朴来源正确。"}, {"type": "judge", "chapter": "叶、花、果实及种子类药材", "kp": "五味子", "q": "五味子功效为收敛固涩、益气生津、补肾宁心。", "answer": true, "explain": "五味子木兰科成熟果实。"}, {"type": "judge", "chapter": "全草类药材", "kp": "麻黄", "q": "麻黄药用部位为草质茎，含麻黄碱。", "answer": true, "explain": "麻黄科草质茎。"}, {"type": "judge", "chapter": "动物与矿物类药材", "kp": "朱砂", "q": "朱砂主要成分硫化汞，火煅后更安全可久服。", "answer": false, "explain": "含汞忌火煅，不宜久服多服。"}, {"type": "short", "chapter": "天然药物鉴定", "kp": "鉴定方法", "q": "简述天然药物四大鉴定方法及其主要内容。", "answer": "来源鉴定定基原科属与部位；性状鉴定看形色气味质地断面；显微鉴定看组织细胞后含物；理化鉴定用化学反应、色谱光谱及含量测定", "explain": "四法互补定真伪优劣。"}, {"type": "short", "chapter": "采收加工与贮藏", "kp": "采收加工", "q": "简述采收加工的原则与目的。", "answer": "采收兼顾有效成分最高与产量，按部位选时节；加工除杂干燥防霉、便贮运、减毒或改变药性", "explain": "如根茎秋冬、皮春夏之交、花蕾期。"}, {"type": "short", "chapter": "有效成分基础", "kp": "有效成分", "q": "举例说明生物碱、黄酮、挥发油各一种代表药材及成分。", "answer": "生物碱：黄连小檗碱或麻黄麻黄碱；黄酮：黄芩苷/芦丁；挥发油：薄荷薄荷脑", "explain": "成分类型与代表对应。"}, {"type": "short", "chapter": "根及根茎类药材", "kp": "人参三七", "q": "比较人参与三七的科属、成分与功效异同。", "answer": "同为五加科根及根茎、含皂苷；人参人参皂苷大补元气，三七三七皂苷散瘀止血消肿定痛", "explain": "同科不同功效。"}, {"type": "short", "chapter": "根及根茎类药材", "kp": "黄连大黄", "q": "简述黄连与大黄的成分与功效。", "answer": "黄连毛茛科根茎含小檗碱，清热燥湿泻火解毒；大黄蓼科根及根茎含蒽醌，泻下攻积清热泻火凉血解毒", "explain": "一清热燥湿一泻下。"}, {"type": "short", "chapter": "茎木与皮类药材", "kp": "皮类", "q": "简述杜仲、厚朴、黄柏的鉴别要点。", "answer": "杜仲断面橡胶丝补肝肾；厚朴含厚朴酚燥湿下气；黄柏断面鲜黄含小檗碱清热燥湿", "explain": "性状成分功效对应。"}, {"type": "short", "chapter": "叶、花、果实及种子类药材", "kp": "金银花枸杞", "q": "简述金银花与枸杞子的来源部位成分功效。", "answer": "金银花忍冬科花蕾含绿原酸清热解毒疏散风热；枸杞子茄科成熟果实含枸杞多糖滋补肝肾益精明目", "explain": "花与果实对比。"}, {"type": "short", "chapter": "动物与矿物类药材", "kp": "矿物药安全", "q": "简述石膏与朱砂成分功效及朱砂注意事项。", "answer": "石膏含水硫酸钙清热泻火除烦止渴；朱砂硫化汞镇心安神清心解毒，含汞不宜久服多服、忌火煅、孕妇忌用", "explain": "矿物药控毒。"}]}, {"subject": "人体解剖生理学", "knowledge": [{"chapter": "细胞与基本组织", "level": 2, "points": ["细胞膜液态镶嵌模型：以脂质双分子层为基本支架，蛋白质镶嵌或贯穿其中，膜外侧有糖链", "线粒体是氧化磷酸化、合成ATP的主要场所；核糖体合成蛋白质；高尔基复合体加工、包装和分泌", "静息电位主要由K+外流形成，神经/肌细胞约-70~-90mV；动作电位去极化主要由Na+内流形成", "四大基本组织：上皮组织、结缔组织、肌组织、神经组织；骨骼肌为随意肌，心肌和平滑肌为不随意肌", "细胞外液约占体重20%，细胞内液约占40%；血浆pH 7.35~7.45"]}, {"chapter": "运动系统", "level": 2, "points": ["成人骨206块；骨按形态分长骨、短骨、扁骨、不规则骨，骨髓腔内红骨髓有造血功能", "关节基本结构：关节面、关节囊、关节腔；滑膜分泌滑液减少摩擦", "骨骼肌收缩基本单位是肌小节，粗肌丝为肌球蛋白、细肌丝以肌动蛋白为主，Ca2+触发收缩", "兴奋-收缩耦联：动作电位经横小管传至肌质网，Ca2+释放与肌钙蛋白结合", "脊柱由26块椎骨构成（颈7、胸12、腰5、骶骨1、尾骨1），有颈、胸、腰、骶四个生理弯曲"]}, {"chapter": "血液", "level": 3, "points": ["正常成人血量约占体重7%~8%（70~80ml/kg）；血浆约占全血55%，血细胞约45%", "红细胞：男(4.0~5.5)×10^12/L、女(3.5~5.0)×10^12/L；血红蛋白男120~160g/L、女110~150g/L", "白细胞(4.0~10.0)×10^9/L，中性粒细胞占50%~70%；血小板(100~300)×10^9/L，参与止血凝血", "血浆渗透压约300mOsm/L，晶体渗透压维持细胞内外水平衡，胶体渗透压维持血管内外水平衡", "ABO血型按红细胞膜A/B凝集原分型；输血原则同型输血，交叉配血主、次侧均无凝集才可输", "凝血三阶段：凝血酶原酶复合物形成→凝血酶形成→纤维蛋白形成；Ca2+为凝血因子IV"]}, {"chapter": "循环系统", "level": 3, "points": ["心脏四腔：左心房接肺静脉、左心室入主动脉、右心房接上/下腔静脉、右心室入肺动脉", "房室瓣（二尖瓣、三尖瓣）防血液逆流入心房；动脉瓣（主动脉瓣、肺动脉瓣）防逆流入心室", "窦房结为正常起搏点，自律性最高；传导顺序：窦房结→心房→房室结→房室束→浦肯野纤维→心室", "心率正常60~100次/分，平均约75次/分；每搏输出量60~80ml，心输出量4.5~6.0L/min", "动脉血压正常约120/80mmHg，高血压≥140/90mmHg；脉压正常30~40mmHg", "心电图：P波心房去极化、QRS波群心室去极化、T波心室复极化；PR间期代表房室传导时间"]}, {"chapter": "呼吸系统", "level": 3, "points": ["呼吸道：鼻、咽、喉为上呼吸道，气管和各级支气管为下呼吸道；肺泡是气体交换场所", "平静呼吸时吸气主动、呼气被动；膈肌和肋间外肌为主要吸气肌", "呼吸频率12~18次/分；潮气量约500ml，肺活量男约3500ml、女约2500ml", "肺泡气与血液气体交换靠扩散，动力是分压差；O2主要以氧合血红蛋白形式运输", "CO2升高是调节呼吸最重要的体液因素，主要经中枢化学感受器；延髓为基本呼吸中枢"]}, {"chapter": "消化系统", "level": 3, "points": ["唾液含唾液淀粉酶；胃液含盐酸、胃蛋白酶原、内因子和黏液，盐酸激活胃蛋白酶原", "胰液含胰淀粉酶、胰脂肪酶、胰蛋白酶原等，碱性中和胃酸，是最重要的消化液", "胆汁由肝细胞分泌，不含消化酶，胆盐乳化脂肪、促进脂肪及脂溶性维生素吸收", "小肠是消化吸收主要场所：环形皱襞、绒毛、微绒毛极大增加吸收面积；葡萄糖、氨基酸主动吸收", "胃排空：糖类最快、蛋白质次之、脂肪最慢；混合食物约4~6小时排空"]}, {"chapter": "泌尿系统", "level": 3, "points": ["肾单位由肾小体（肾小球+肾小囊）和肾小管组成，是尿生成的基本功能单位，每肾约100万个", "肾小球滤过率约125ml/min，两肾每日原尿约180L，终尿1~2L，99%被重吸收", "近端小管重吸收约65%~70% Na+、水及全部葡萄糖、氨基酸；髓袢参与尿浓缩稀释", "正常尿量1000~2000ml/日，<400ml/日少尿，<100ml/日无尿，>2500ml/日多尿", "抗利尿激素（ADH/血管升压素）促进远曲小管和集合管重吸收水；醛固酮保Na+排K+、保水", "血浆葡萄糖超过肾糖阈约10mmol/L（180mg/dl）时出现糖尿"]}, {"chapter": "神经系统", "level": 3, "points": ["神经元由胞体和突起（树突、轴突）组成；突触传递递质以乙酰胆碱、去甲肾上腺素等为主，单向传递", "反射弧五部分：感受器、传入神经、中枢、传出神经、效应器；反射是神经调节基本方式", "大脑皮质中央前回为躯体运动中枢，中央后回为躯体感觉中枢；延髓有心血管、呼吸等生命中枢", "交感神经兴奋：心跳加快、支气管扩张、瞳孔扩大、胃肠运动减弱；副交感作用大体相反", "脊髓灰质前角含运动神经元，后角接受感觉传入；锥体束损伤致对侧肢体随意运动障碍"]}, {"chapter": "内分泌系统", "level": 3, "points": ["腺垂体分泌生长激素、催乳素、促甲状腺激素、促肾上腺皮质激素、促性腺激素等", "神经垂体贮存释放下丘脑合成的抗利尿激素和催产素，本身不合成激素", "甲状腺激素促进代谢产热、促进生长发育尤其脑发育；缺碘可致甲状腺肿，婴幼儿缺乏致呆小症", "胰岛B细胞分泌胰岛素降血糖，A细胞分泌胰高血糖素升血糖；空腹血糖3.9~6.1mmol/L", "肾上腺皮质分泌糖皮质激素（皮质醇）、盐皮质激素（醛固酮）和性激素；髓质分泌肾上腺素、去甲肾上腺素"]}, {"chapter": "感觉器官", "level": 2, "points": ["眼球壁外膜角膜+巩膜，中膜虹膜/睫状体/脉络膜，内膜视网膜；视锥细胞感强光色觉，视杆细胞感弱光", "近视多因眼球前后径过长或折光过强，成像于视网膜前，用凹透镜矫正；远视用凸透镜", "中耳听小骨锤骨、砧骨、镫骨传声；内耳耳蜗为听觉感受器，前庭和半规管为位觉感受器", "鼓膜、听骨链增压作用提高传声效率；咽鼓管连通鼓室与鼻咽部，平衡鼓膜两侧压力"]}, {"chapter": "能量代谢与体温", "level": 2, "points": ["体温：腋窝36.0~37.0℃、口腔36.3~37.2℃、直肠36.5~37.7℃；清晨较低、午后较高，波动<1℃", "体温调节中枢在下丘脑，调定点学说解释发热：致热原使调定点上移", "产热主要器官安静时为内脏（肝脏最显著），运动时为骨骼肌；散热方式辐射、传导、对流、蒸发", "基础代谢率清晨清醒、静卧、空腹、室温20~25℃测定；甲状腺功能亢进时升高", "三大营养物质热价：糖和蛋白质约17kJ/g（4kcal/g），脂肪约38kJ/g（9kcal/g）"]}], "questions": [{"type": "choice", "chapter": "细胞与基本组织", "kp": "细胞膜", "q": "细胞膜的基本支架是", "options": ["蛋白质双分子层", "脂质双分子层", "糖链层", "胆固醇单层"], "answer": 1, "explain": "液态镶嵌模型以脂质双分子层为支架。"}, {"type": "choice", "chapter": "细胞与基本组织", "kp": "细胞器", "q": "合成ATP的主要场所是", "options": ["核糖体", "高尔基复合体", "线粒体", "溶酶体"], "answer": 2, "explain": "线粒体进行氧化磷酸化合成ATP。"}, {"type": "choice", "chapter": "细胞与基本组织", "kp": "动作电位", "q": "动作电位去极化期主要由哪种离子内流形成？", "options": ["K+", "Cl-", "Ca2+", "Na+"], "answer": 3, "explain": "Na+通道开放、Na+快速内流致去极化。"}, {"type": "choice", "chapter": "细胞与基本组织", "kp": "基本组织", "q": "下列哪种组织收缩受意识控制？", "options": ["心肌", "骨骼肌", "平滑肌", "腺上皮"], "answer": 1, "explain": "骨骼肌为随意肌。"}, {"type": "choice", "chapter": "运动系统", "kp": "骨的数目", "q": "成人骨的总数约为", "options": ["126块", "206块", "306块", "80块"], "answer": 1, "explain": "成人骨206块。"}, {"type": "choice", "chapter": "运动系统", "kp": "关节", "q": "关节的基本结构不包括", "options": ["关节面", "关节囊", "关节腔", "半月板"], "answer": 3, "explain": "半月板为辅助结构，基本结构为前三者。"}, {"type": "choice", "chapter": "运动系统", "kp": "肌收缩", "q": "骨骼肌收缩时直接触发粗细肌丝滑行的离子是", "options": ["Na+", "K+", "Ca2+", "Mg2+"], "answer": 2, "explain": "肌质网释放Ca2+与肌钙蛋白结合触发收缩。"}, {"type": "choice", "chapter": "血液", "kp": "血量", "q": "正常成人血量约占体重的", "options": ["3%~4%", "5%~6%", "7%~8%", "10%~12%"], "answer": 2, "explain": "约70~80ml/kg，占体重7%~8%。"}, {"type": "choice", "chapter": "血液", "kp": "红细胞", "q": "成年男性血红蛋白正常值约为", "options": ["90~110g/L", "110~150g/L", "120~160g/L", "160~200g/L"], "answer": 2, "explain": "男性120~160g/L，女性110~150g/L。"}, {"type": "choice", "chapter": "血液", "kp": "白细胞", "q": "白细胞中数量最多、吞噬细菌最主要的是", "options": ["淋巴细胞", "中性粒细胞", "嗜酸性粒细胞", "单核细胞"], "answer": 1, "explain": "中性粒细胞占50%~70%，为主要吞噬细胞。"}, {"type": "choice", "chapter": "血液", "kp": "血小板", "q": "血小板正常计数约为", "options": ["(4~10)×10^9/L", "(50~80)×10^9/L", "(100~300)×10^9/L", "(400~600)×10^9/L"], "answer": 2, "explain": "血小板(100~300)×10^9/L。"}, {"type": "choice", "chapter": "血液", "kp": "血型", "q": "AB型血红细胞膜上含有", "options": ["A凝集原", "B凝集原", "A和B凝集原", "无凝集原"], "answer": 2, "explain": "AB型含A、B两种凝集原，血清无抗A、抗B。"}, {"type": "choice", "chapter": "循环系统", "kp": "心脏结构", "q": "左心室的出口是", "options": ["肺动脉口", "主动脉口", "左房室口", "冠状窦口"], "answer": 1, "explain": "左心室经主动脉口入主动脉。"}, {"type": "choice", "chapter": "循环系统", "kp": "心脏瓣膜", "q": "防止血液由左心室逆流入左心房的是", "options": ["三尖瓣", "肺动脉瓣", "二尖瓣", "主动脉瓣"], "answer": 2, "explain": "二尖瓣位于左房室口。"}, {"type": "choice", "chapter": "循环系统", "kp": "心脏传导", "q": "心脏正常起搏点是", "options": ["房室结", "窦房结", "房室束", "浦肯野纤维"], "answer": 1, "explain": "窦房结自律性最高，为正常起搏点。"}, {"type": "choice", "chapter": "循环系统", "kp": "心率", "q": "正常成人安静心率范围是", "options": ["40~60次/分", "60~100次/分", "100~120次/分", "120~150次/分"], "answer": 1, "explain": "正常60~100次/分，平均约75次/分。"}, {"type": "choice", "chapter": "循环系统", "kp": "血压", "q": "高血压的诊断界值（诊室血压）为", "options": ["≥120/80mmHg", "≥130/85mmHg", "≥140/90mmHg", "≥160/100mmHg"], "answer": 2, "explain": "≥140/90mmHg为高血压。"}, {"type": "choice", "chapter": "循环系统", "kp": "心电图", "q": "心电图QRS波群代表", "options": ["心房去极化", "心室去极化", "心室复极化", "心房复极化"], "answer": 1, "explain": "P波心房去极化，QRS心室去极化，T波心室复极化。"}, {"type": "choice", "chapter": "呼吸系统", "kp": "呼吸肌", "q": "平静吸气时最主要的呼吸肌是", "options": ["腹肌", "肋间内肌", "膈肌", "胸锁乳突肌"], "answer": 2, "explain": "膈肌和肋间外肌为主要吸气肌。"}, {"type": "choice", "chapter": "呼吸系统", "kp": "肺通气", "q": "正常成人潮气量约为", "options": ["150ml", "500ml", "1000ml", "2500ml"], "answer": 1, "explain": "潮气量约500ml。"}, {"type": "choice", "chapter": "呼吸系统", "kp": "肺活量", "q": "成年男性肺活量约为", "options": ["1500ml", "2500ml", "3500ml", "6000ml"], "answer": 2, "explain": "男约3500ml，女约2500ml。"}, {"type": "choice", "chapter": "呼吸系统", "kp": "呼吸调节", "q": "调节呼吸运动最重要的体液因素是", "options": ["O2降低", "CO2升高", "H+降低", "血糖升高"], "answer": 1, "explain": "CO2升高主要经中枢化学感受器兴奋呼吸。"}, {"type": "choice", "chapter": "消化系统", "kp": "胃液", "q": "胃液中能促进维生素B12吸收的是", "options": ["盐酸", "胃蛋白酶", "内因子", "黏液"], "answer": 2, "explain": "内因子与维生素B12结合促进其在回肠吸收。"}, {"type": "choice", "chapter": "消化系统", "kp": "胰液", "q": "下列哪种消化液不含消化酶？", "options": ["唾液", "胃液", "胰液", "胆汁"], "answer": 3, "explain": "胆汁靠胆盐乳化脂肪，不含消化酶。"}, {"type": "choice", "chapter": "消化系统", "kp": "吸收", "q": "营养物质吸收的主要部位是", "options": ["胃", "小肠", "大肠", "食管"], "answer": 1, "explain": "小肠绒毛面积大，为主要吸收部位。"}, {"type": "choice", "chapter": "消化系统", "kp": "胃排空", "q": "三种营养物质胃排空速度最慢的是", "options": ["糖类", "蛋白质", "脂肪", "水"], "answer": 2, "explain": "糖最快、蛋白质次之、脂肪最慢。"}, {"type": "choice", "chapter": "泌尿系统", "kp": "肾单位", "q": "尿生成的基本功能单位是", "options": ["肾小球", "肾单位", "集合管", "肾小管"], "answer": 1, "explain": "肾单位由肾小体和肾小管组成。"}, {"type": "choice", "chapter": "泌尿系统", "kp": "肾小球滤过", "q": "正常成人肾小球滤过率约为", "options": ["25ml/min", "65ml/min", "125ml/min", "660ml/min"], "answer": 2, "explain": "约125ml/min；660ml/min为肾血浆流量。"}, {"type": "choice", "chapter": "泌尿系统", "kp": "尿量", "q": "少尿是指24小时尿量少于", "options": ["100ml", "400ml", "1000ml", "2500ml"], "answer": 1, "explain": "<400ml少尿，<100ml无尿。"}, {"type": "choice", "chapter": "泌尿系统", "kp": "ADH", "q": "抗利尿激素的主要作用是", "options": ["促进远曲小管和集合管重吸收水", "促进排Na+", "抑制葡萄糖重吸收", "促进K+重吸收"], "answer": 0, "explain": "ADH增加集合管水通透性，尿量减少。"}, {"type": "choice", "chapter": "泌尿系统", "kp": "醛固酮", "q": "醛固酮的主要作用是", "options": ["保K+排Na+", "保Na+排K+", "排Na+排水", "保Ca2+排磷"], "answer": 1, "explain": "醛固酮保钠、保水、排钾。"}, {"type": "choice", "chapter": "神经系统", "kp": "反射弧", "q": "反射弧中感受刺激的结构是", "options": ["传入神经", "神经中枢", "感受器", "效应器"], "answer": 2, "explain": "感受器接受刺激产生兴奋。"}, {"type": "choice", "chapter": "神经系统", "kp": "大脑皮质", "q": "躯体运动中枢主要位于", "options": ["中央后回", "中央前回", "颞横回", "枕叶距状沟"], "answer": 1, "explain": "中央前回运动，中央后回感觉。"}, {"type": "choice", "chapter": "神经系统", "kp": "自主神经", "q": "交感神经兴奋时可见", "options": ["瞳孔缩小", "心跳减慢", "支气管扩张", "胃肠运动增强"], "answer": 2, "explain": "交感兴奋支气管扩张、心跳加快、瞳孔扩大。"}, {"type": "choice", "chapter": "神经系统", "kp": "生命中枢", "q": "呼吸、心血管等基本生命中枢位于", "options": ["大脑皮质", "小脑", "延髓", "脊髓"], "answer": 2, "explain": "延髓为生命中枢。"}, {"type": "choice", "chapter": "内分泌系统", "kp": "垂体", "q": "神经垂体释放的激素是", "options": ["生长激素", "催乳素", "抗利尿激素", "促甲状腺激素"], "answer": 2, "explain": "神经垂体贮存释放ADH和催产素。"}, {"type": "choice", "chapter": "内分泌系统", "kp": "甲状腺", "q": "婴幼儿甲状腺激素分泌不足可致", "options": ["侏儒症", "呆小症", "巨人症", "肢端肥大症"], "answer": 1, "explain": "甲状腺激素促进脑发育，缺乏致呆小症。"}, {"type": "choice", "chapter": "内分泌系统", "kp": "胰岛", "q": "分泌胰岛素的细胞是", "options": ["胰岛A细胞", "胰岛B细胞", "胰岛D细胞", "腺泡细胞"], "answer": 1, "explain": "B细胞分泌胰岛素降血糖。"}, {"type": "choice", "chapter": "内分泌系统", "kp": "肾上腺", "q": "肾上腺髓质主要分泌", "options": ["皮质醇", "醛固酮", "肾上腺素", "性激素"], "answer": 2, "explain": "髓质分泌肾上腺素和去甲肾上腺素。"}, {"type": "choice", "chapter": "感觉器官", "kp": "眼", "q": "视网膜上感受强光和颜色的细胞是", "options": ["视杆细胞", "视锥细胞", "双极细胞", "节细胞"], "answer": 1, "explain": "视锥感强光色觉，视杆感弱光。"}, {"type": "choice", "chapter": "感觉器官", "kp": "耳", "q": "听觉感受器位于", "options": ["前庭", "半规管", "耳蜗", "鼓膜"], "answer": 2, "explain": "耳蜗螺旋器为听觉感受器。"}, {"type": "choice", "chapter": "能量代谢与体温", "kp": "体温", "q": "正常腋窝温度范围是", "options": ["35.0~36.0℃", "36.0~37.0℃", "37.0~38.0℃", "36.5~37.7℃"], "answer": 1, "explain": "腋窝36.0~37.0℃，直肠36.5~37.7℃。"}, {"type": "judge", "chapter": "血液", "kp": "凝血", "q": "凝血过程中Ca2+是必需的凝血因子。", "answer": true, "explain": "Ca2+为凝血因子IV，参与多步凝血反应。"}, {"type": "judge", "chapter": "循环系统", "kp": "心动周期", "q": "心房收缩期在心动周期中出现在心室收缩之前，有助于心室充盈。", "answer": true, "explain": "心房先收缩将血液挤入心室。"}, {"type": "judge", "chapter": "循环系统", "kp": "血压", "q": "收缩压主要反映心脏射血能力，舒张压主要反映外周阻力。", "answer": true, "explain": "外周阻力增大时舒张压升高更明显。"}, {"type": "judge", "chapter": "呼吸系统", "kp": "肺通气", "q": "平静呼吸时吸气和呼气都是主动过程。", "answer": false, "explain": "平静吸气主动，呼气靠弹性回缩被动完成。"}, {"type": "judge", "chapter": "消化系统", "kp": "消化", "q": "胰蛋白酶原在肠液中肠激酶作用下被激活为胰蛋白酶。", "answer": true, "explain": "肠激酶激活胰蛋白酶原。"}, {"type": "judge", "chapter": "泌尿系统", "kp": "尿生成", "q": "原尿中葡萄糖在正常情况下在近端小管几乎全部被重吸收。", "answer": true, "explain": "正常终尿基本不含葡萄糖。"}, {"type": "judge", "chapter": "神经系统", "kp": "突触", "q": "化学性突触传递具有单向传递的特点。", "answer": true, "explain": "递质由突触前膜释放作用于突触后膜。"}, {"type": "judge", "chapter": "神经系统", "kp": "自主神经", "q": "副交感神经兴奋时心跳加快、瞳孔扩大。", "answer": false, "explain": "副交感兴奋心跳减慢、瞳孔缩小。"}, {"type": "judge", "chapter": "内分泌系统", "kp": "血糖", "q": "胰高血糖素由胰岛B细胞分泌，具有升血糖作用。", "answer": false, "explain": "胰高血糖素由A细胞分泌，B细胞分泌胰岛素。"}, {"type": "judge", "chapter": "能量代谢与体温", "kp": "体温调节", "q": "发热是体温调节中枢调定点上移的结果。", "answer": true, "explain": "致热原使调定点上移，产热增加散热减少。"}, {"type": "short", "chapter": "血液", "kp": "输血原则", "q": "简述ABO血型输血原则及交叉配血的要求。", "answer": "同型输血为原则；紧急时O型可少量输给其他型、AB型可少量接受其他型但须慎重；输血前必须交叉配血，主侧和次侧均无凝集方可输血", "explain": "避免供者红细胞与受者血清抗体凝集溶血。"}, {"type": "short", "chapter": "循环系统", "kp": "心输出量", "q": "什么是心输出量？正常值及影响因素有哪些？", "answer": "一侧心室每分钟射出的血量；正常4.5~6.0L/min；等于每搏输出量×心率，受前负荷、后负荷、心肌收缩力和心率影响", "explain": "心输出量=每搏输出量×心率。"}, {"type": "short", "chapter": "呼吸系统", "kp": "气体交换", "q": "简述肺泡内气体交换的原理和过程。", "answer": "靠气体扩散，动力为分压差；肺泡气PO2高于静脉血，O2扩散入血；静脉血PCO2高于肺泡气，CO2扩散入肺泡排出", "explain": "分压差决定扩散方向。"}, {"type": "short", "chapter": "消化系统", "kp": "小肠吸收", "q": "为什么小肠是吸收的主要部位？", "answer": "吸收面积大（环形皱襞、绒毛、微绒毛）；食物在小肠已消化为小分子；小肠停留时间较长；绒毛内毛细血管和毛细淋巴管丰富", "explain": "结构与功能相适应。"}, {"type": "short", "chapter": "泌尿系统", "kp": "尿生成", "q": "简述尿生成的基本过程。", "answer": "肾小球滤过形成原尿；肾小管和集合管重吸收水和有用物质；肾小管和集合管分泌、排泄H+、K+、NH3等，形成终尿", "explain": "滤过、重吸收、分泌三过程。"}, {"type": "short", "chapter": "神经系统", "kp": "交感神经", "q": "列举交感神经兴奋时主要器官的反应（至少4项）。", "answer": "心跳加快加强、血压升高；支气管扩张；瞳孔扩大；胃肠运动和分泌减弱；汗腺分泌增加；血糖升高等应激反应", "explain": "交感兴奋适应应急状态。"}, {"type": "short", "chapter": "内分泌系统", "kp": "甲状腺激素", "q": "简述甲状腺激素的主要生理作用。", "answer": "促进新陈代谢和产热；促进生长发育尤其脑和骨发育；提高神经系统兴奋性；增强心肌收缩力、加快心率", "explain": "分泌过多致甲亢，缺乏致甲减。"}, {"type": "short", "chapter": "能量代谢与体温", "kp": "散热", "q": "人体散热方式有哪些？高温环境下主要靠哪种？", "answer": "辐射、传导、对流、蒸发；当环境温度接近或超过皮肤温度时，蒸发（发汗）成为唯一有效散热方式", "explain": "蒸发散热在高温时最重要。"}]}, {"subject": "新生代英语", "knowledge": [{"chapter": "词汇与词组搭配", "level": 3, "points": ["provide sb with sth / provide sth for sb：为某人提供某物，如 The school provides students with free Wi-Fi.", "be fond of doing / be interested in doing：喜欢/对……感兴趣，介词后接动名词，如 She is fond of reading.", "look forward to doing：期待做某事，to是介词，如 I look forward to seeing you.", "take part in参加活动，take place发生（无被动），take care of照顾，如 The meeting will take place tomorrow.", "make progress取得进步（不可数），make a decision做决定，make use of利用，如 We have made great progress.", "pay attention to doing注意，to是介词；pay for付款，如 Pay attention to listening carefully.", "depend on/upon依靠、取决于，如 It depends on the weather."]}, {"chapter": "时态", "level": 3, "points": ["一般现在时表习惯/事实，主语三单动词加-s，如 He gets up at six every day.", "现在进行时 am/is/are+doing，表正在进行，标志词 now, look, listen，如 Look! They are playing football.", "一般过去时表过去发生，标志 yesterday, last week, ago，如 We visited the museum last Sunday.", "现在完成时 have/has+done，表已完成且与现在有关，标志 already, yet, since, for，如 I have lived here since 2023.", "一般将来时 will do / be going to do，如 It will rain tomorrow.", "过去进行时 was/were+doing，表过去某时正在进行，常与when/while连用，如 I was reading when he came in."]}, {"chapter": "被动语态", "level": 3, "points": ["基本结构：be+过去分词，be随时态和主语变化，如 English is spoken in many countries.", "一般现在时被动：am/is/are+done，如 The room is cleaned every day.", "一般过去时被动：was/were+done，如 The bridge was built in 2010.", "一般将来时被动：will be+done，如 The work will be finished tomorrow.", "情态动词被动：can/must/should+be+done，如 The task must be done today.", "不及物动词 happen, take place, belong to 无被动语态。"]}, {"chapter": "非谓语动词", "level": 2, "points": ["动词不定式 to do 表目的/将来，如 I came here to learn English.", "动名词 doing 作主语/宾语，enjoy, finish, mind, practice后接doing，如 He enjoys swimming.", "介词后接 doing，如 Thank you for helping me.", "remember to do记得要做（未做），remember doing记得做过（已做）；forget, stop用法类似。", "see/hear sb do看见某人做全过程，see sb doing看见正在做。", "过去分词 done 作定语表被动/完成，如 the broken window；现在分词 doing表主动/进行，如 the running boy。"]}, {"chapter": "定语从句", "level": 3, "points": ["先行词是人用 who/that，作宾语可省略，如 The man (who) I met is a teacher.", "先行词是物用 which/that，如 This is the book which I bought yesterday.", "whose表所属，后接名词，如 I know the girl whose father is a doctor.", "where表地点，when表时间，why表原因，如 This is the place where I was born.", "介词+which/whom：in which, with whom，如 This is the house in which he lives.", "只用that：先行词被最高级/序数词修饰，或含all, everything等时，如 This is the best film that I have seen."]}, {"chapter": "状语从句与虚拟语气", "level": 2, "points": ["时间状语从句：when, while, before, after, until；主将从现，如 I will call you when I arrive.", "条件状语从句 if：主将从现，如 If it rains tomorrow, we will stay at home.", "原因 because, as, since；结果 so...that；目的 so that/in order that。", "让步 although/though不与but连用；because不与so连用。", "虚拟语气与现在事实相反：If+主语+过去式, 主语+would+动词原形；be动词用were，如 If I were you, I would study harder.", "wish后虚拟：wish+过去式表现在愿望，如 I wish I could fly."]}, {"chapter": "主谓一致与冠词介词", "level": 2, "points": ["主语三单、一般现在时谓语加-s；复数主语谓语用原形，如 She likes music. They like music.", "either...or, neither...nor, not only...but also就近原则，如 Neither he nor I am wrong.", "a number of+复数名词谓语复数；the number of+复数名词谓语单数。", "冠词：a/an表泛指一个，an用于元音音素开头如an hour, an honest boy；the表特指。", "乐器前加the（play the piano），球类前不加the（play football）。", "介词搭配：good at擅长，afraid of害怕，different from与……不同，similar to与……相似。"]}, {"chapter": "情景交际与翻译", "level": 1, "points": ["问候/介绍：Nice to meet you. — Nice to meet you, too. How are you? — Fine, thanks.", "感谢：Thank you very much. — You're welcome. / Not at all.", "道歉：I'm sorry. — It doesn't matter. / Never mind.", "建议：Shall we...? Let's... How about doing...? 回答 Good idea.", "购物/问路：How much is it? Could you tell me the way to...? Go straight and turn left.", "汉译英先找主谓宾，注意时态、主谓一致和固定搭配，如 我每天步行上学 I walk to school every day."]}], "questions": [{"type": "choice", "chapter": "词汇与词组搭配", "kp": "provide搭配", "q": "The library provides students ___ free books and magazines.", "options": ["with", "for", "to", "of"], "answer": 0, "explain": "provide sb with sth 为某人提供某物；provide sth for sb也可。"}, {"type": "choice", "chapter": "词汇与词组搭配", "kp": "look forward to", "q": "I am looking forward to ___ you soon.", "options": ["see", "seeing", "saw", "seen"], "answer": 1, "explain": "look forward to中to是介词，后接动名词doing。"}, {"type": "choice", "chapter": "词汇与词组搭配", "kp": "take part in", "q": "Many students ___ the English speech contest last week.", "options": ["took place", "took part in", "took care of", "took off"], "answer": 1, "explain": "take part in参加活动；take place发生，take care of照顾。"}, {"type": "choice", "chapter": "词汇与词组搭配", "kp": "make progress", "q": "With the teacher's help, she has made great ___ in English.", "options": ["progress", "progresses", "a progress", "progressing"], "answer": 0, "explain": "progress不可数，make progress取得进步，不加a、不加s。"}, {"type": "choice", "chapter": "词汇与词组搭配", "kp": "pay attention to", "q": "Please pay attention to ___ the blackboard.", "options": ["look at", "looking at", "look", "looks"], "answer": 1, "explain": "pay attention to中to是介词，后接doing。"}, {"type": "choice", "chapter": "词汇与词组搭配", "kp": "depend on", "q": "Whether we go out ___ the weather.", "options": ["depends on", "depend on", "depends in", "depend in"], "answer": 0, "explain": "depend on取决于；主语whether从句视为单数，谓语depends。"}, {"type": "choice", "chapter": "词汇与词组搭配", "kp": "be fond of", "q": "My sister is fond of ___ music.", "options": ["listen to", "listening to", "listens to", "listened to"], "answer": 1, "explain": "be fond of后接动名词doing。"}, {"type": "choice", "chapter": "词汇与词组搭配", "kp": "词义辨析", "q": "The price of the phone is too ___, I can't afford it.", "options": ["expensive", "high", "cheap", "low"], "answer": 1, "explain": "price高低用high/low，不用expensive/cheap修饰price。"}, {"type": "choice", "chapter": "词汇与词组搭配", "kp": "borrow/lend", "q": "Can I ___ your dictionary for a moment?", "options": ["lend", "borrow", "keep", "return"], "answer": 1, "explain": "borrow借入（向别人借），lend借出。"}, {"type": "choice", "chapter": "词汇与词组搭配", "kp": "spend/take", "q": "It ___ me two hours to finish my homework yesterday.", "options": ["spent", "took", "paid", "cost"], "answer": 1, "explain": "It takes sb time to do sth花费某人时间做某事。"}, {"type": "choice", "chapter": "时态", "kp": "现在完成时", "q": "I ___ in Zhengzhou since 2023.", "options": ["live", "lived", "have lived", "am living"], "answer": 2, "explain": "since+时间点用现在完成时have/has+done。"}, {"type": "choice", "chapter": "时态", "kp": "过去进行时", "q": "When I called him, he ___ dinner.", "options": ["has", "had", "was having", "have"], "answer": 2, "explain": "过去某时正在进行用was/were+doing。"}, {"type": "choice", "chapter": "时态", "kp": "一般将来时", "q": "There ___ a meeting tomorrow afternoon.", "options": ["will be", "is", "was", "has"], "answer": 0, "explain": "tomorrow表将来，there will be。"}, {"type": "choice", "chapter": "时态", "kp": "一般现在时三单", "q": "He ___ to school by bus every day.", "options": ["go", "goes", "going", "gone"], "answer": 1, "explain": "every day一般现在时，主语he三单动词加-es。"}, {"type": "choice", "chapter": "被动语态", "kp": "一般现在时被动", "q": "English ___ in many countries.", "options": ["speaks", "is spoken", "spoke", "speaking"], "answer": 1, "explain": "English与speak是被动关系，一般现在时被动is+done。"}, {"type": "choice", "chapter": "被动语态", "kp": "一般过去时被动", "q": "The bridge ___ in 2010.", "options": ["builds", "built", "was built", "is build"], "answer": 2, "explain": "桥被建，过去时间in 2010，用was built。"}, {"type": "choice", "chapter": "被动语态", "kp": "情态动词被动", "q": "The work must ___ today.", "options": ["finish", "finished", "be finished", "finishing"], "answer": 2, "explain": "情态动词被动：must+be+done。"}, {"type": "choice", "chapter": "被动语态", "kp": "将来被动", "q": "The new library will ___ next year.", "options": ["complete", "be completed", "completed", "completing"], "answer": 1, "explain": "将来被动will be+done。"}, {"type": "choice", "chapter": "非谓语动词", "kp": "enjoy doing", "q": "She enjoys ___ in the morning.", "options": ["run", "running", "to run", "runs"], "answer": 1, "explain": "enjoy后接动名词doing。"}, {"type": "choice", "chapter": "非谓语动词", "kp": "remember to do", "q": "Remember ___ the door when you leave.", "options": ["close", "to close", "closing", "closed"], "answer": 1, "explain": "remember to do记得要做未做的事。"}, {"type": "choice", "chapter": "非谓语动词", "kp": "stop to do/doing", "q": "He was tired, so he stopped ___ a rest.", "options": ["have", "to have", "having", "had"], "answer": 1, "explain": "stop to do停下来去做另一件事；stop doing停止做正在做的事。"}, {"type": "choice", "chapter": "非谓语动词", "kp": "介词后doing", "q": "Thank you for ___ me with my English.", "options": ["help", "helping", "to help", "helps"], "answer": 1, "explain": "介词for后接动名词doing。"}, {"type": "choice", "chapter": "非谓语动词", "kp": "不定式表目的", "q": "I got up early ___ catch the first bus.", "options": ["so that", "in order to", "because", "for"], "answer": 1, "explain": "in order to+动词原形表目的。"}, {"type": "choice", "chapter": "非谓语动词", "kp": "过去分词作定语", "q": "The ___ window was repaired yesterday.", "options": ["break", "breaking", "broken", "breaks"], "answer": 2, "explain": "broken过去分词作定语表被动，破了的窗户。"}, {"type": "choice", "chapter": "定语从句", "kp": "who", "q": "The man ___ is standing there is our teacher.", "options": ["which", "who", "whom", "whose"], "answer": 1, "explain": "先行词man是人且在从句作主语，用who。"}, {"type": "choice", "chapter": "定语从句", "kp": "which/that", "q": "This is the book ___ I bought yesterday.", "options": ["who", "whom", "which", "whose"], "answer": 2, "explain": "先行词book是物，用which或that。"}, {"type": "choice", "chapter": "定语从句", "kp": "whose", "q": "I know the girl ___ father is a doctor.", "options": ["who", "which", "whose", "whom"], "answer": 2, "explain": "whose表所属，后接名词father。"}, {"type": "choice", "chapter": "定语从句", "kp": "where", "q": "This is the place ___ I was born.", "options": ["which", "where", "when", "why"], "answer": 1, "explain": "先行词place表地点且从句缺状语，用where。"}, {"type": "choice", "chapter": "定语从句", "kp": "只用that", "q": "This is the best film ___ I have ever seen.", "options": ["which", "that", "who", "whom"], "answer": 1, "explain": "先行词被最高级修饰，关系代词只用that。"}, {"type": "choice", "chapter": "定语从句", "kp": "when", "q": "I still remember the day ___ we first met.", "options": ["where", "which", "when", "why"], "answer": 2, "explain": "先行词day表时间且从句缺时间状语，用when。"}, {"type": "choice", "chapter": "状语从句与虚拟语气", "kp": "主将从现", "q": "If it ___ tomorrow, we will stay at home.", "options": ["rains", "will rain", "rained", "rain"], "answer": 0, "explain": "if条件句主将从现，从句用一般现在时，主语it用rains。"}, {"type": "choice", "chapter": "状语从句与虚拟语气", "kp": "主将从现when", "q": "I will call you as soon as I ___ there.", "options": ["arrive", "will arrive", "arrived", "arrives"], "answer": 0, "explain": "as soon as引导时间状语从句，主将从现，主语I用arrive。"}, {"type": "choice", "chapter": "状语从句与虚拟语气", "kp": "although", "q": "___ he was tired, he continued working.", "options": ["Because", "Although", "So", "But"], "answer": 1, "explain": "虽然累但继续工作用Although，不与but连用。"}, {"type": "choice", "chapter": "状语从句与虚拟语气", "kp": "虚拟语气", "q": "If I ___ you, I would study harder.", "options": ["am", "was", "were", "be"], "answer": 2, "explain": "与现在事实相反虚拟，be动词用were。"}, {"type": "choice", "chapter": "状语从句与虚拟语气", "kp": "so...that", "q": "He ran so fast ___ he caught the bus.", "options": ["that", "because", "but", "so"], "answer": 0, "explain": "so...that如此……以至于。"}, {"type": "choice", "chapter": "主谓一致与冠词介词", "kp": "就近原则", "q": "Neither he nor I ___ wrong.", "options": ["is", "am", "are", "be"], "answer": 1, "explain": "neither...nor就近原则，靠近I用am。"}, {"type": "choice", "chapter": "主谓一致与冠词介词", "kp": "the number of", "q": "The number of students in our class ___ 45.", "options": ["are", "is", "were", "be"], "answer": 1, "explain": "the number of...谓语单数用is。"}, {"type": "choice", "chapter": "主谓一致与冠词介词", "kp": "an的用法", "q": "He is ___ honest boy.", "options": ["a", "an", "the", "/"], "answer": 1, "explain": "honest以元音音素开头，用an。"}, {"type": "choice", "chapter": "主谓一致与冠词介词", "kp": "good at", "q": "She is good ___ drawing.", "options": ["in", "at", "on", "for"], "answer": 1, "explain": "be good at擅长，后接doing。"}, {"type": "choice", "chapter": "情景交际", "kp": "感谢回应", "q": "— Thank you very much for your help. — ___", "options": ["You're welcome.", "Never mind.", "Good idea.", "See you."], "answer": 0, "explain": "感谢的回应You're welcome不客气。"}, {"type": "choice", "chapter": "情景交际", "kp": "建议", "q": "— Shall we go shopping this afternoon? — ___", "options": ["Good idea.", "You're welcome.", "It doesn't matter.", "Not at all."], "answer": 0, "explain": "对建议表示同意用Good idea。"}, {"type": "choice", "chapter": "情景交际", "kp": "道歉回应", "q": "— I'm sorry I'm late. — ___", "options": ["You're welcome.", "It doesn't matter.", "Good idea.", "How much is it?"], "answer": 1, "explain": "道歉回应It doesn't matter没关系。"}, {"type": "judge", "chapter": "时态", "kp": "主谓一致", "q": "He go to school by bus every day.", "answer": false, "explain": "错误。主语He三单，一般现在时应为goes。"}, {"type": "judge", "chapter": "被动语态", "kp": "被动结构", "q": "The room is cleaned every day.", "answer": true, "explain": "正确。一般现在时被动is+过去分词cleaned。"}, {"type": "judge", "chapter": "非谓语动词", "kp": "enjoy doing", "q": "She enjoys to swim in summer.", "answer": false, "explain": "错误。enjoy后接doing，应为enjoys swimming。"}, {"type": "judge", "chapter": "定语从句", "kp": "关系代词", "q": "The man who is standing there is my father.", "answer": true, "explain": "正确。先行词man是人，作主语用who。"}, {"type": "judge", "chapter": "状语从句与虚拟语气", "kp": "although与but", "q": "Although he was tired, but he continued working.", "answer": false, "explain": "错误。although与but不能连用，去掉but。"}, {"type": "judge", "chapter": "词汇与词组搭配", "kp": "look forward to", "q": "I look forward to seeing you soon.", "answer": true, "explain": "正确。look forward to中to是介词，后接seeing。"}, {"type": "judge", "chapter": "时态", "kp": "现在完成时", "q": "I have went to Beijing twice.", "answer": false, "explain": "错误。have后接过去分词gone，went是过去式。"}, {"type": "judge", "chapter": "主谓一致与冠词介词", "kp": "冠词", "q": "He plays the football every afternoon.", "answer": false, "explain": "错误。球类前不加the，应为plays football；乐器前加the。"}, {"type": "judge", "chapter": "状语从句与虚拟语气", "kp": "主将从现", "q": "If it will rain tomorrow, we will stay at home.", "answer": false, "explain": "错误。if从句主将从现，应为If it rains tomorrow。"}, {"type": "judge", "chapter": "词汇与词组搭配", "kp": "provide搭配", "q": "The school provides students with free Wi-Fi.", "answer": true, "explain": "正确。provide sb with sth搭配正确。"}, {"type": "short", "chapter": "翻译", "kp": "汉译英-习惯", "q": "汉译英：我每天步行去学校。", "answer": "I walk to school every day. / I go to school on foot every day.", "explain": "一般现在时表习惯，walk to或go...on foot均可。"}, {"type": "short", "chapter": "翻译", "kp": "汉译英-现在完成时", "q": "汉译英：我已经学英语三年了。", "answer": "I have learned / studied English for three years.", "explain": "for+时间段用现在完成时have+done。"}, {"type": "short", "chapter": "翻译", "kp": "汉译英-被动语态", "q": "汉译英：这座桥建于2010年。", "answer": "The bridge was built in 2010.", "explain": "过去被动was built。"}, {"type": "short", "chapter": "翻译", "kp": "汉译英-定语从句", "q": "汉译英：站在那里的那个人是我们的老师。", "answer": "The man who is standing there is our teacher.", "explain": "定语从句who is standing there修饰man。"}, {"type": "short", "chapter": "翻译", "kp": "汉译英-条件句", "q": "汉译英：如果明天下雨，我们就待在家里。", "answer": "If it rains tomorrow, we will stay at home.", "explain": "主将从现：if从句rains，主句will stay。"}, {"type": "short", "chapter": "翻译", "kp": "汉译英-词组", "q": "汉译英：我们应该注意保护环境。", "answer": "We should pay attention to protecting the environment.", "explain": "pay attention to doing，should+动词原形。"}, {"type": "short", "chapter": "翻译", "kp": "汉译英-比较", "q": "汉译英：他比我高。", "answer": "He is taller than me / I am.", "explain": "比较级taller than。"}, {"type": "short", "chapter": "翻译", "kp": "汉译英-将来时", "q": "汉译英：我们下周将参加英语考试。", "answer": "We will take an English exam next week. / We are going to take an English exam next week.", "explain": "next week将来时will/going to，take an exam参加考试。"}]}];
+const ICONS=["🧪","🌸","🫀","🎀"];
+const DESC=["溶液 · 平衡 · 元素","药材 · 成分 · 鉴定","血液 · 循环 · 神经","词汇 · 语法 · 翻译"];
+const KEY="pharmaReviewV1";
+let S={done:{},wrong:{},kisses:0,streak:0};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function qid(si,qi){return si+"-"+qi}
+function subjDone(si){let n=0;DATA[si].questions.forEach((q,qi)=>{if(qid(si,qi)in S.done)n++});return n}
+function totalDone(){return Object.keys(S.done).length}
+function wrongIds(){return Object.keys(S.wrong).filter(k=>S.wrong[k])}
+
+function renderStats(){
+  $("kissCount").textContent=S.kisses;
+  $("streakNow").textContent=S.streak+" 连对";
+  $("doneNow").textContent=totalDone()+"/240";
+  const w=wrongIds().length;
+  $("wrongN").style.display=w?"inline-grid":"none";$("wrongN").textContent=w;
+}
+function renderHome(){
+  $("subGrid").innerHTML=DATA.map((d,si)=>{
+    const done=subjDone(si),pct=Math.round(done/60*100);
+    return `<button class="subcard" style="animation-delay:${si*70}ms" onclick="startBatch(${si})">
+      <span class="ico">${ICONS[si]}</span><h3>${esc(d.subject)}</h3><p>${DESC[si]}</p>
+      <div class="ring"><i style="width:${pct}%"></i></div>
+      <div class="prog">已刷 ${done}/60 · 点这里刷10题</div></button>`;
+  }).join("");
+  renderStats();
+}
+function show(v){
+  document.querySelectorAll(".view").forEach(e=>e.classList.remove("on"));
+  $("v-"+v).classList.add("on");
+  document.querySelectorAll("#tabbar button").forEach(b=>b.classList.toggle("on",b.dataset.v===v||(v==="quiz"||v==="done")&&b.dataset.v==="home"));
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(v==="home")renderHome();
+  if(v==="kp")renderKp();
+  if(v==="wrong")renderWrong();
+}
+document.querySelectorAll("#tabbar button").forEach(b=>b.onclick=()=>show(b.dataset.v));
+
+/* ---------- quiz ---------- */
+let batch=[],bPos=0,bSubj=0,bRight=0,bMode="normal",answered=false;
+function pickBatch(si,mode){
+  let pool=[];
+  if(mode==="wrong"){
+    pool=wrongIds().map(id=>{const[a,b]=id.split("-").map(Number);return{si:a,qi:b}});
+  }else{
+    const fresh=[],seen=[];
+    DATA[si].questions.forEach((q,qi)=>{(qid(si,qi)in S.done?seen:fresh).push({si,qi})});
+    const sh=a=>a.sort(()=>Math.random()-.5);
+    pool=sh(fresh).concat(sh(seen));
+  }
+  return pool.slice(0,10);
+}
+function startBatch(si,mode){
+  bSubj=si;bMode=mode||"normal";batch=pickBatch(si,bMode);bPos=0;bRight=0;
+  if(!batch.length){show("wrong");return}
+  show("quiz");renderQ();
+}
+function startWrong(){startBatch(0,"wrong")}
+function renderQ(){
+  answered=false;
+  const{si,qi}=batch[bPos],q=DATA[si].questions[qi];
+  $("qSubj").textContent=DATA[si].subject+" · "+q.chapter;
+  $("qPos").textContent=(bPos+1)+" / "+batch.length;
+  $("qStreak").textContent=S.streak>0?"🔥 "+S.streak+" 连对":"";
+  $("qBar").style.width=(bPos/batch.length*100)+"%";
+  let h=`<div class="qtext">${esc(q.q)}</div>`;
+  if(q.type==="choice"){
+    h+=q.options.map((o,i)=>`<button class="opt" onclick="answerChoice(${i},this)"><span class="k">${"ABCD"[i]}</span><span>${esc(o)}</span></button>`).join("");
+  }else if(q.type==="judge"){
+    h+=`<div class="row"><button class="opt" style="justify-content:center;font-weight:700" onclick="answerJudge(true,this)">✓ 对</button>
+        <button class="opt" style="justify-content:center;font-weight:700" onclick="answerJudge(false,this)">✗ 错</button></div>`;
+  }else{
+    h+=`<button class="btn ghost" id="revealBtn" onclick="revealShort()">想好了，看参考要点</button><div id="shortBox"></div>`;
+  }
+  h+=`<div id="fb"></div>`;
+  $("qCard").innerHTML=h;
+  $("qCard").style.animation="none";void $("qCard").offsetWidth;$("qCard").style.animation="rise .35s ease-out both";
+}
+function feedback(right,explainHtml){
+  const{si,qi}=batch[bPos],q=DATA[si].questions[qi],id=qid(si,qi);
+  S.done[id]=right;
+  if(right){delete S.wrong[id];bRight++;S.streak++}else{S.wrong[id]=1;S.streak=0}
+  save();renderStats();
+  $("qStreak").textContent=S.streak>0?"🔥 "+S.streak+" 连对":"";
+  $("fb").innerHTML=`<div class="explain ${right?"ok":"no"}"><b>${right?"✅ 答对了":"❌ 答错了，记进错题本"}</b>${explainHtml}</div>
+    <button class="btn" onclick="nextQ()">${bPos+1<batch.length?"下一题":"看本批结果"}</button>`;
+  if(right&&S.streak>0&&S.streak%5===0)setTimeout(showKiss,650);
+  if(right)burst();
+}
+function answerChoice(i,el){
+  if(answered)return;answered=true;
+  const{si,qi}=batch[bPos],q=DATA[si].questions[qi];
+  document.querySelectorAll("#qCard .opt").forEach((b,j)=>{
+    b.disabled=true;
+    if(j===q.answer)b.classList.add("right");
+    else if(j===i)b.classList.add("wrong");
+  });
+  feedback(i===q.answer,esc(q.explain));
+}
+function answerJudge(v,el){
+  if(answered)return;answered=true;
+  const{si,qi}=batch[bPos],q=DATA[si].questions[qi];
+  document.querySelectorAll("#qCard .opt").forEach(b=>b.disabled=true);
+  el.classList.add(v===q.answer?"right":"wrong");
+  feedback(v===q.answer,(q.answer?"这句话是对的。":"这句话是错的。")+esc(q.explain));
+}
+function revealShort(){
+  const{si,qi}=batch[bPos],q=DATA[si].questions[qi];
+  $("revealBtn").style.display="none";
+  $("shortBox").innerHTML=`<div class="explain ok"><b>参考要点</b>${esc(q.answer)}<br><span style="color:var(--muted)">${esc(q.explain)}</span></div>
+    <p style="margin:0 0 10px;color:var(--muted)">对着要点自评，答出大半就算会：</p>
+    <div class="row"><button class="btn" onclick="rateShort(true)">会了 ✓</button>
+    <button class="btn ghost" onclick="rateShort(false)">没会，记错题</button></div>`;
+}
+function rateShort(right){
+  if(answered)return;answered=true;
+  $("shortBox").querySelectorAll("button").forEach(b=>b.disabled=true);
+  feedback(right,right?"要点掌握了，继续保持。":"没关系，已经记进错题本，知识点页能看到。");
+}
+function nextQ(){
+  bPos++;
+  if(bPos<batch.length)renderQ();
+  else{
+    $("qBar").style.width="100%";
+    const n=batch.length;
+    $("doneEmoji").textContent=bRight===n?"👑":bRight>=n*0.7?"🌸":"🐽";
+    $("doneTitle").textContent=`本批对了 ${bRight} / ${n} 题`;
+    $("doneText").textContent=bRight===n?"全对！老公的亲亲在路上了。":bRight>=n*0.7?"很稳，错的已经进错题本了。":"别灰心，错题刷一遍就记住了。";
+    $("nextBatch").style.display=bMode==="wrong"?"none":"block";
+    show("done");
+  }
+}
+$("quitQuiz").onclick=()=>show("home");
+$("nextBatch").onclick=()=>startBatch(bSubj);
+$("doneHome").onclick=()=>show("home");
+$("doneWrong").onclick=startWrong;
+
+/* ---------- kiss ---------- */
+const KISS_LINES=["连对5题，太厉害了，亲一个奖励。","状态火热，老公亲亲已送达。","这么认真，必须亲一下。","又连对5题，亲亲加倍。"];
+function showKiss(){
+  S.kisses++;save();renderStats();
+  $("kissText").textContent=KISS_LINES[(S.kisses-1)%KISS_LINES.length]+`（已收获 ${S.kisses} 个亲亲）`;
+  const box=$("hearts");box.innerHTML="";
+  for(let i=0;i<26;i++){
+    const s=document.createElement("i");s.textContent=["💗","💖","🩷","💋","🎀","🌸","✨"][i%7];
+    s.style.left=Math.random()*96+"vw";s.style.fontSize=(18+Math.random()*26)+"px";
+    s.style.animationDuration=(2.4+Math.random()*2.2)+"s";s.style.animationDelay=(Math.random()*.9)+"s";
+    box.appendChild(s);
+  }
+  $("kiss").classList.add("on");
+}
+$("kissOk").onclick=()=>$("kiss").classList.remove("on");
+function burst(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const c=document.createElement("div");c.className="confetti";
+  const colors=["#ff8fb8","#ffb38a","#ffc94d","#7fe3c0","#c9b3ff"];
+  for(let i=0;i<22;i++){
+    const s=document.createElement("i");
+    s.style.left=(30+Math.random()*40)+"vw";s.style.background=colors[i%5];
+    s.style.animationDuration=(1+Math.random()*.8)+"s";
+    c.appendChild(s);
+  }
+  document.body.appendChild(c);setTimeout(()=>c.remove(),2100);
+}
+
+/* ---------- knowledge ---------- */
+let kpSubj=0;
+function buildSeg(){
+  const seg=$("kpSeg");
+  DATA.forEach((d,si)=>{
+    const b=document.createElement("button");b.textContent=d.subject.replace("人体解剖生理学","解剖生理").replace("新生代英语","英语");
+    b.onclick=()=>{kpSubj=si;renderKp()};
+    seg.appendChild(b);
+  });
+}
+function moveThumb(){
+  const seg=$("kpSeg"),btns=seg.querySelectorAll("button"),thumb=seg.querySelector(".thumb");
+  btns.forEach((b,i)=>b.classList.toggle("on",i===kpSubj));
+  const b=btns[kpSubj];if(b){thumb.style.left=b.offsetLeft+"px";thumb.style.width=b.offsetWidth+"px"}
+}
+function renderKp(){
+  moveThumb();
+  const kps=[...new Set(wrongIds().map(id=>{const[a,b]=id.split("-").map(Number);return DATA[a].subject+" · "+DATA[a].questions[b].kp}))];
+  $("wrongKpCard").style.display=kps.length?"block":"none";
+  $("wrongKp").innerHTML=kps.map(k=>`<span class="chip">${esc(k)}</span>`).join("");
+  $("kpList").innerHTML=DATA[kpSubj].knowledge.map(ch=>`
+    <div class="card kpchap"><h3>${esc(ch.chapter)} <span class="stars">${"★".repeat(ch.level)}${"☆".repeat(3-ch.level)}</span></h3>
+    <ul>${ch.points.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>`).join("");
+}
+window.addEventListener("resize",moveThumb);
+
+/* ---------- wrong ---------- */
+function renderWrong(){
+  const ids=wrongIds();
+  if(!ids.length){
+    $("wrongBox").innerHTML=`<div class="card empty"><span class="big">🌸</span>错题本是空的<br>刷错的题会自动收进来，在这里重刷。</div>`;
+    return;
+  }
+  const bySubj={};
+  ids.forEach(id=>{const[a]=id.split("-").map(Number);bySubj[a]=(bySubj[a]||0)+1});
+  $("wrongBox").innerHTML=`<div class="card" style="text-align:center">
+    <span style="font-size:44px;display:block">✏️</span>
+    <h2 style="margin:6px 0">错题本 ${ids.length} 题</h2>
+    <p class="sub">${Object.entries(bySubj).map(([a,n])=>DATA[a].subject+" "+n+"题").join(" · ")}</p>
+    <div style="height:14px"></div>
+    <button class="btn pink" onclick="startWrong()">重刷错题（每批10题）</button>
+    <p class="note">刷对了就自动移出错题本。</p></div>`;
+}
+
+/* ---------- molecule background ---------- */
+(function(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const cv=$("mol"),ctx=cv.getContext("2d");let W,H,pts=[];
+  function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;
+    const n=Math.min(46,Math.floor(W*H/26000));
+    pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,
+      vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:1.4+Math.random()*2.4}));}
+  size();addEventListener("resize",size);
+  (function tick(){
+    ctx.clearRect(0,0,W,H);
+    for(const p of pts){p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;}
+    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+      const a=pts[i],b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;
+      if(d<13000){ctx.strokeStyle=`rgba(255,150,190,${(1-d/13000)*.3})`;ctx.lineWidth=1;
+        ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}
+    for(const p of pts){ctx.fillStyle="rgba(255,130,175,.65)";
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();}
+    requestAnimationFrame(tick);
+  })();
+})();
+
+buildSeg();renderHome();
+</script>
+</body>
+</html>
