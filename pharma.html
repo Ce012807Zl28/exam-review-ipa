@@ -411,6 +411,47 @@ html[data-theme="dark"] .wrongbox .ans{background:rgba(20,80,62,.55);border-colo
 html[data-theme="dark"] .wrongbox .memo{background:rgba(96,68,20,.5);border-color:rgba(255,201,77,.6);color:#ffe6ae}
 @media (prefers-reduced-transparency:reduce){html[data-theme="dark"] .seg,html[data-theme="dark"] .tabbar{background:rgba(30,20,48,.97)}}
 @media (prefers-reduced-motion:reduce){#themeToggle,#themeToggle .tico{transition:none}}
+
+/* ===== elegant-v3: restrained luxury, unified Stringers params =====
+   subject spring w15/z.84, press response.34, decor jelly z.42-.45,
+   drop head w17/z.66 tail w13/z.70. Whitespace + type scale, no clutter. */
+::selection{background:rgba(255,143,184,.45);color:inherit}
+.wrap{padding-top:calc(22px + env(safe-area-inset-top))}
+.hero{padding:30px 4px 20px}
+.watermark{font-size:13px;letter-spacing:.42em;opacity:.92}
+h1{margin:14px 0 14px}
+.hero .sub{font-size:15.5px;letter-spacing:.02em}
+.examline{margin:4px 2px 20px;padding:11px 16px;font-size:14.5px;letter-spacing:.02em;font-weight:750}
+.grid{gap:16px}
+.subcard{min-height:186px;padding:22px 20px}
+.subcard h3{font-size:20.5px;margin-top:14px}
+.subcard p{font-size:13.5px;letter-spacing:.03em;line-height:1.65}
+.subcard .prog{font-size:12.5px;letter-spacing:.02em}
+.card,.pcard{padding:22px}
+.pcard{margin-bottom:16px}
+.pcard h3{font-size:19px;letter-spacing:-.015em;margin-bottom:16px}
+.qtext{font-size:19.5px;line-height:1.68;letter-spacing:.01em}
+.opt{padding:16px 17px;line-height:1.6}
+.meta{letter-spacing:.03em;font-size:13.5px}
+.btn{min-height:57px;letter-spacing:.04em}
+.note{line-height:1.8;letter-spacing:.02em}
+.kpchap{margin-bottom:16px}
+.kpchap li{margin:7px 0;line-height:1.7}
+.psubj{margin-bottom:18px}
+.badge{padding:14px 2px 11px}
+.tabbar button{letter-spacing:.06em}
+.seg button{letter-spacing:.04em}
+/* hairline elegance: thinner borders, deeper soft shadow, inner light */
+.subcard,.card,.pcard,.opt,.pstat,.badge,.stat{
+border-width:1px}
+html[data-theme="dark"] .subcard,html[data-theme="dark"] .card,html[data-theme="dark"] .pcard{
+box-shadow:0 1px 1px rgba(0,0,0,.45),0 14px 30px -10px rgba(0,0,0,.55),0 38px 64px -28px rgba(150,80,230,.42),inset 0 1px 0 rgba(255,255,255,.15),inset 0 -1px 0 rgba(255,180,220,.06)}
+html[data-theme="dark"] .watermark{filter:drop-shadow(0 0 14px rgba(255,111,165,.45))}
+html[data-theme="dark"] .examline{backdrop-filter:none}
+html[data-theme="dark"] .pbar i,html[data-theme="dark"] .subcard .ring i{box-shadow:0 2px 12px rgba(255,92,157,.55)}
+html[data-theme="dark"] .tabbar .tabdrop{box-shadow:0 10px 26px rgba(255,92,157,.55),0 0 22px rgba(255,92,157,.35),inset 0 1px 0 rgba(255,255,255,.7)}
+html[data-theme="dark"] .badge.got{box-shadow:0 12px 26px rgba(0,0,0,.45),0 0 20px rgba(255,201,77,.22),inset 0 1px 0 rgba(255,255,255,.18)}
+@media (max-width:380px){.subcard{padding:18px 16px;min-height:172px}.card,.pcard{padding:18px}}
 </style>
 </head>
 <body>
