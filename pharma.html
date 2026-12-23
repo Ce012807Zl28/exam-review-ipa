@@ -144,6 +144,23 @@ filter:drop-shadow(0 14px 30px rgba(241,78,140,.45))}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 @media (prefers-reduced-transparency:reduce){.seg,.tabbar{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,240,246,.96)}}
 
+
+/* exam countdown */
+.exambox{background:linear-gradient(160deg,#ffe3ef,#fff7fa 55%,#f3eaff);border:1.5px solid rgba(241,78,140,.4);border-radius:28px;padding:16px;margin:0 0 14px;box-shadow:0 14px 32px rgba(255,140,180,.22);animation:rise .55s cubic-bezier(.22,1,.36,1) both}
+.exambox h2{margin:0 0 4px;font-size:20px;color:#6d2c4b}
+.exambox .tip{margin:0 0 12px;color:#c2255c;font-size:15px;font-weight:700;line-height:1.5}
+.examrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;color:var(--text);background:rgba(255,255,255,.88);border:1.5px solid rgba(255,150,185,.45);border-radius:20px;padding:11px 12px;margin-bottom:8px;cursor:pointer;min-height:56px}
+.examrow:active{transform:scale(.985)}
+.examrow .ord{flex:none;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#ff8fb8,#f14e8c);color:#fff;display:grid;place-items:center;font-weight:900;font-size:15px}
+.examrow .mid{flex:1;min-width:0}
+.examrow .mid b{display:block;font-size:16px;color:#6d2c4b;line-height:1.3}
+.examrow .mid span{display:block;font-size:13px;color:var(--muted);line-height:1.4}
+.examrow .days{flex:none;font-weight:900;color:#d6336c;background:#ffe3ef;border-radius:999px;padding:5px 10px;font-size:14px;white-space:nowrap}
+.examrow.done{opacity:.55}.examrow.done .days{background:#e9faf3;color:#2fb98a}
+.exambox .idnote{margin:4px 2px 0;font-size:13px;color:var(--muted)}
+.exambadge{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:#f14e8c;color:#fff;font-size:12px;font-weight:800;vertical-align:3px}
+.exambadge.pri{background:#ff8a5c}
+
 /* wrong-answer sheet */
 #wrongPop{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;background:rgba(109,44,75,.32)}
 #wrongPop.on{display:flex}
@@ -172,11 +189,22 @@ filter:drop-shadow(0 14px 30px rgba(241,78,140,.45))}
 
   <!-- HOME -->
   <section class="view on" id="v-home">
+    <div class="exambox" id="examBox">
+      <h2>🎀 考试倒计时</h2>
+      <p class="tip" id="examTip">先刷天然药物学和无机化学，这两科最先考，刷完再看后面两科。</p>
+      <div id="examList">
+        <button class="examrow" onclick="startBatch(1)"><span class="ord">1</span><span class="mid"><b>天然药物学</b><span>12月30日 周三 10:20-11:50 · 8号教学楼8101</span></span><span class="days">点我刷</span></button>
+        <button class="examrow" onclick="startBatch(0)"><span class="ord">2</span><span class="mid"><b>无机化学</b><span>12月31日 周四 10:20-11:50 · 8号教学楼8101</span></span><span class="days">点我刷</span></button>
+        <button class="examrow" onclick="startBatch(2)"><span class="ord">3</span><span class="mid"><b>人体解剖生理学</b><span>1月4日 周一 14:30-16:00 · 8号教学楼9302</span></span><span class="days">点我刷</span></button>
+        <button class="examrow" onclick="startBatch(3)"><span class="ord">4</span><span class="mid"><b>大学英语I</b><span>1月5日 周二 8:30-10:00 · 考场按班级通知</span></span><span class="days">点我刷</span></button>
+      </div>
+      <p class="idnote">记得带贴照片的学生证，提前到考场哦。</p>
+    </div>
     <div class="grid" id="subGrid">
-      <button class="subcard" onclick="startBatch(0)"><span class="ico">🧪</span><h3>无机化学</h3><p>只考老师划线重点</p><div class="ring"><i style="width:0%"></i></div><div class="prog">已刷 0/61 · 点这里刷10题</div></button>
-      <button class="subcard" onclick="startBatch(1)"><span class="ico">🌸</span><h3>天然药物学</h3><p>药材 · 成分 · 鉴定</p><div class="ring"><i style="width:0%"></i></div><div class="prog">已刷 0/60 · 点这里刷10题</div></button>
-      <button class="subcard" onclick="startBatch(2)"><span class="ico">🫀</span><h3>人体解剖生理学</h3><p>血液 · 循环 · 神经</p><div class="ring"><i style="width:0%"></i></div><div class="prog">已刷 0/60 · 点这里刷10题</div></button>
-      <button class="subcard" onclick="startBatch(3)"><span class="ico">🎀</span><h3>新生代英语</h3><p>词汇 · 语法 · 翻译</p><div class="ring"><i style="width:0%"></i></div><div class="prog">已刷 0/60 · 点这里刷10题</div></button>
+      <button class="subcard" onclick="startBatch(1)"><span class="ico">🌸</span><h3>天然药物学<span class="exambadge pri">第1考 · 先刷</span></h3><p>12月30日考 · 药材成分鉴定</p><div class="ring"><i style="width:0%"></i></div><div class="prog">已刷 0/60 · 点这里刷10题</div></button>
+      <button class="subcard" onclick="startBatch(0)"><span class="ico">🧪</span><h3>无机化学<span class="exambadge pri">第2考 · 先刷</span></h3><p>12月31日考 · 只考划线重点</p><div class="ring"><i style="width:0%"></i></div><div class="prog">已刷 0/61 · 点这里刷10题</div></button>
+      <button class="subcard" onclick="startBatch(2)"><span class="ico">🫀</span><h3>人体解剖生理学<span class="exambadge">第3考</span></h3><p>1月4日考 · 血液循环神经</p><div class="ring"><i style="width:0%"></i></div><div class="prog">已刷 0/60 · 点这里刷10题</div></button>
+      <button class="subcard" onclick="startBatch(3)"><span class="ico">🎀</span><h3>新生代英语<span class="exambadge">第4考</span></h3><p>1月5日考 · 词汇语法翻译</p><div class="ring"><i style="width:0%"></i></div><div class="prog">已刷 0/60 · 点这里刷10题</div></button>
     </div>
     <p class="note">题目按教材知识点和大一期末常考范围出的模拟题，不是学校原题。<br>进度自动保存在这台手机里，断网也能刷。</p>
   </section>
@@ -275,14 +303,45 @@ function renderStats(){
   const w=wrongIds().length;
   $("wrongN").style.display=w?"inline-grid":"none";$("wrongN").textContent=w;
 }
+
+const EXAMS=[
+ {si:1,name:"天然药物学",label:"12月30日 周三 10:20-11:50 · 8号教学楼8101",start:"2026-12-30T10:20:00",end:"2026-12-30T11:50:00"},
+ {si:0,name:"无机化学",label:"12月31日 周四 10:20-11:50 · 8号教学楼8101",start:"2026-12-31T10:20:00",end:"2026-12-31T11:50:00"},
+ {si:2,name:"人体解剖生理学",label:"1月4日 周一 14:30-16:00 · 8号教学楼9302",start:"2027-01-04T14:30:00",end:"2027-01-04T16:00:00"},
+ {si:3,name:"大学英语I",label:"1月5日 周二 8:30-10:00 · 考场按班级通知",start:"2027-01-05T08:30:00",end:"2027-01-05T10:00:00"}
+];
+const EXAM_ORDER=[1,0,2,3];
+function examDays(e){
+  const now=new Date();
+  if(now>new Date(e.end))return{txt:"考完啦",done:true};
+  const a=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const st=new Date(e.start),b=new Date(st.getFullYear(),st.getMonth(),st.getDate());
+  const d=Math.round((b-a)/86400000);
+  if(d<=0)return{txt:"今天考!",done:false};
+  if(d===1)return{txt:"明天考",done:false};
+  return{txt:"还有"+d+"天",done:false};
+}
+function renderExams(){
+  const box=$("examList");if(!box)return;
+  box.innerHTML=EXAMS.map((e,i)=>{const r=examDays(e);
+    return `<button class="examrow${r.done?" done":""}" onclick="startBatch(${e.si})"><span class="ord">${i+1}</span><span class="mid"><b>${e.name}</b><span>${e.label}</span></span><span class="days">${r.txt}</span></button>`;
+  }).join("");
+  const next=EXAMS.find(e=>!examDays(e).done);
+  const tip=$("examTip");
+  if(tip)tip.textContent=!next?"四科都考完啦，辛苦啦，好好休息。":
+    (next.si===1||next.si===0)?"先刷天然药物学和无机化学，这两科最先考，刷完再看后面两科。":
+    "下一科考"+next.name+"，先刷这一科，错题再过一遍。";
+}
 function renderHome(){
-  $("subGrid").innerHTML=DATA.map((d,si)=>{
-    const done=subjDone(si),pct=Math.round(done/d.questions.length*100);
-    return `<button class="subcard" style="animation-delay:${si*70}ms" onclick="startBatch(${si})">
-      <span class="ico">${ICONS[si]}</span><h3>${esc(d.subject)}</h3><p>${DESC[si]}</p>
+  $("subGrid").innerHTML=EXAM_ORDER.map((si,idx)=>{
+    const d=DATA[si],done=subjDone(si),pct=Math.round(done/d.questions.length*100);
+    const badge=`<span class="exambadge${idx<2?" pri":""}">第${idx+1}考${idx<2?" · 先刷":""}</span>`;
+    return `<button class="subcard" style="animation-delay:${idx*70}ms" onclick="startBatch(${si})">
+      <span class="ico">${ICONS[si]}</span><h3>${esc(d.subject)}${badge}</h3><p>${DESC[si]}</p>
       <div class="ring"><i style="width:${pct}%"></i></div>
       <div class="prog">已刷 ${done}/${d.questions.length} · 点这里刷10题</div></button>`;
   }).join("");
+  renderExams();
   renderStats();
 }
 function show(v){
